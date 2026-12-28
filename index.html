@@ -7,505 +7,67 @@
     <title>Anna Wilshusen Gaska</title>
     <meta name="description" content="Personal archive of Anna Wilshusen Gaska - physics, mathematics, philosophy, writing, piano and projects.">
     <meta name="author" content="Anna Wilshusen Gaska">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="room.css">
 </head>
 <body>
-    <header class="topbar">
-        <a class="archive-name" href="#">AWG / ARCHIVE</a>
-        <nav>
-            <a href="#writings">WRITINGS</a>
-            <a href="#piano">PIANO</a>
-            <a href="#noticing">NOTICING</a>
-            <a href="#projects">PROJECTS</a>
-            <a href="#library">LIBRARY</a>
-        </nav>
-        <button class="subject-status" id="subjectButton"><span class="status-dot"></span>SUBJECT STATUS: ACTIVE</button>
-    </header>
-    <div class="subject-stream">
-        <div class="subject-elapsed">
-            ELAPSED <span id="subjectElapsed">1.38 × 10¹⁰Y 073D 16:42:08</span>
-        </div>
-    
-        <div class="subject-output">
-            <span class="output-label">OUTPUT:</span>
-            <div class="output-window">
-                <span id="subjectOutput"></span><span class="typing-cursor">█</span>
-            </div>
-        </div>
-    </div>
+<div id="sky" aria-hidden="true"></div>
+<button id="ship" aria-label="Open Subject M’s file or drag the spacecraft" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+<g><path fill-rule="evenodd" d="M12 1Q5 7 9 17H15Q19 7 12 1M12 7a2 2 0 1 1 0 4 2 2 0 1 1 0-4"/>
+<path d="M7 11Q3 14 4 20L8 16ZM17 11Q21 14 20 20L16 16Z"/></g></svg><span>VESSEL M · SIGNAL DETECTED</span></button>
+<header>
+ <div class="top">
+  <a class="brand" href="#home">AWG / ARCHIVE</a>
+  <nav id="nav" aria-label="Archive navigation"></nav>
+  <div class="tools"><button id="subject" aria-haspopup="dialog"><i></i>SUBJECT<span> STATUS</span>: ACTIVE</button><button id="theme"></button></div>
+ </div>
+ <div class="band"><div class="strip">
+  <span><span class="elapsedLabel">ELAPSED </span><time id="elapsed"></time></span>
+  <span class="label">OUTPUT:</span><div class="tape" aria-hidden="true"><span id="output"></span></div>
 
-    <main>
-        <section class="hero">
-            <div class="hero-code">ARCHIVE 001<br>OBSERVER: UNKNOWN<br>TIME REMAINING: ∞</div>
-            <div class="hero-content">
-                <p class="eyebrow">PERSONAL ARCHIVE OF</p>
-                <h1>ANNA<br>WILSHUSEN<br>GASKA</h1>
-                <p class="subtitle">High school student<br>Physics · Mathematics · Philosophy</p>
-            </div>
-            <p class="archive-statement">An archive of things that may or may not constitute information.</p>
-        </section>
-<!------------------------------------------------- WRITINGS --------------------------------------------------->
-        <section class="archive-section" id="writings">
-            <div class="section-number">01</div>
-            <div class="section-content">
-                <p class="section-label">ARCHIVE / WRITINGS</p>
-                <h2>Writings</h2>
-                <p class="section-intro">Arrangements of words produced along the way.</p>
-
-                <div class="archive-filters">
-                    <button class="filter-button active" data-group="writing" data-filter="all">ALL</button>
-                    <button class="filter-button" data-group="writing" data-filter="papers">PAPERS</button>
-                    <button class="filter-button" data-group="writing" data-filter="philosophy">PHILOSOPHY</button>
-                    <button class="filter-button" data-group="writing" data-filter="kajhgwk">KAJHGWK</button>
-                </div>
-
-                <div class="archive-list" id="writingList"></div>
-            </div>
-        </section>
-<!------------------------------------------------- PIANO --------------------------------------------------->
-        <section class="archive-section" id="piano">
-            <div class="section-number">02</div>
-            <div class="section-content">
-                <p class="section-label">ARCHIVE / PIANO</p>
-                <h2>Piano</h2>
-                <p class="section-intro">Scores M thought were worth leaving here.</p>
-
-                <div class="archive-filters">
-                    <button class="filter-button active" data-group="piano" data-filter="all">ALL</button>
-                    <button class="filter-button" data-group="piano" data-filter="sight-reading">SIGHT READING</button>
-                    <button class="filter-button" data-group="piano" data-filter="repertoire">REPERTOIRE</button>
-                </div>
-
-                <div class="archive-list" id="pianoList"></div>
-            </div>
-        </section>
-<!------------------------------------------------- NOTICING --------------------------------------------------->
-        <section class="archive-section" id="noticing">
-            <div class="section-number">03</div>
-            <div class="section-content">
-                <p class="section-label">ARCHIVE / OBSERVATIONS</p>
-                <h2>The Art of Noticing</h2>
-                <p class="section-intro">Things M noticed. From its window, of course.</p>
-                <div class="archive-list" id="noticingList"></div>
-            </div>
-        </section>
-<!------------------------------------------------- LIBRARY --------------------------------------------------->
-
-        <section class="archive-section" id="library">
-            <div class="section-number">05</div>
-            <div class="section-content">
-                <p class="section-label">ARCHIVE / LIBRARY</p>
-                <h2>Library</h2>
-                <p class="section-intro">Books M read (and created), words underlined, and sentences M didn't want to lose.</p>
-        
-                <div class="archive-filters">
-                    <button class="filter-button active" data-group="library" data-filter="all">ALL</button>
-                    <button class="filter-button" data-group="library" data-filter="book">BOOKS</button>
-                    <button class="filter-button" data-group="library" data-filter="quote">QUOTES</button>
-                </div>
-        
-                <div class="archive-list" id="libraryList"></div>
-            </div>
-        </section>
-
-<!------------------------------------------------- PROJECTS --------------------------------------------------->
-        
-        <section class="archive-section" id="projects">
-            <div class="section-number">04</div>
-            <div class="section-content">
-                <p class="section-label">ARCHIVE / PROJECTS</p>
-                <h2>Projects</h2>
-                <p class="section-intro">Things that escaped the words and became physical.</p>
-                <div class="archive-list" id="projectList"></div>
-            </div>
-        </section>
-    </main>
-<!------------------------------------------------- ARCHIVE STATUS --------------------------------------------------->
-    <section class="archive-status-block">
-        <p class="section-label">ARCHIVE STATUS</p>
-        <div class="archive-status-data">
-            <span>CATALOGUED OBJECTS</span><span id="objectCount">—</span>
-            <span>WRITINGS</span><span id="writingCount">—</span>
-            <span>OBSERVATIONS</span><span id="observationCount">—</span>
-            <span>PROJECTS</span><span id="projectCount">—</span>
-            <span>LIBRARY</span><span id="libraryCount">—</span>
-            <span>SUBJECT M OUTPUT</span><span>0</span>
-        </div>
-    </section>
-
-    <footer class="main-footer">
-        <span>ANNA WILSHUSEN GASKA</span>
-        <span class="subject-footer">THE MONKEY IS STILL TYPING...<span class="typing-cursor">█</span></span>
-        <div class="footer-links">
-            <a href="transmission.html">CONTACT</a>
-            <a class="infinity-link" href="portfolio.html" aria-label="Portfolio">∞</a>
-        </div>
-    </footer>
-
-    <div class="subject-overlay" id="subjectOverlay" hidden>
-        <div class="subject-panel">
-            <button class="close-panel" id="closePanel">×</button>
-            <p class="panel-label">SUBJECT INFORMATION / FILE M</p>
-            <h3>THE SUBJECT</h3>
-
-            <div class="subject-data">
-                <span>SUBJECT</span><span>M</span>
-                <span>SPECIES</span><span>Macaca sp.</span>
-                <span>LOCATION</span><span>UNKNOWN</span>
-                <span>TIME ELAPSED</span><span class="subject-time">—</span>
-                <span>AVAILABLE EQUIPMENT</span><span>1 × TYPEWRITER</span>
-                <span>OUTPUT</span><span>INDETERMINATE</span>
-                <span>CONSCIOUS INTENT</span><span>UNVERIFIABLE</span>
-            </div>
-            <div class="observation-window">
-                <div class="observation-header">
-                    <span>OBSERVATION WINDOW / LIVE</span>
-                    <span>OPTICAL</span>
-                </div>
-            
-                <div class="observation-image">
-                    <img src="images/subject-m-window.png" alt="View through Subject M's observation window">
-                </div>
-            
-                <div class="observation-data">
-                    <span>EXTERNAL ENVIRONMENT</span><span>UNRESOLVED</span>
-                    <span>LOCATION</span><span>UNKNOWN</span>
-                    <span>ORIENTATION</span><span>UNRESOLVED</span>
-                </div>
-            </div>
-            <div class="probability">
-                <span>P(EVENTUALLY PRODUCING ANY FINITE TEXT) → 1</span>
-                <span>AS t → ∞</span>
-            </div>
-
-            <p class="subject-note">Whether the subject understands what it produces remains outside the scope of this archive.</p>
-        </div>
-    </div>
-
-    <script src="archive.js?v=4"></script>
-    
-    <script>
-        const subjectButton = document.getElementById("subjectButton");
-        const subjectOverlay = document.getElementById("subjectOverlay");
-        const closePanel = document.getElementById("closePanel");
-
-        subjectButton.addEventListener("click", () => {
-            subjectOverlay.hidden = false;
-            requestAnimationFrame(() => subjectOverlay.classList.add("active"));
-        });
-
-        function closeSubject() {
-            subjectOverlay.classList.remove("active");
-            setTimeout(() => subjectOverlay.hidden = true, 350);
-        }
-
-        closePanel.addEventListener("click", closeSubject);
-
-        subjectOverlay.addEventListener("click", event => {
-            if (event.target === subjectOverlay) closeSubject();
-        });
-
-        document.querySelectorAll(".filter-button").forEach(button => {
-            button.addEventListener("click", () => {
-                const group = button.dataset.group;
-                const filter = button.dataset.filter;
-        
-                document.querySelectorAll(`.filter-button[data-group="${group}"]`).forEach(other => {
-                    other.classList.remove("active");
-                });
-        
-                button.classList.add("active");
-        
-                document.querySelectorAll(`.filter-item[data-group="${group}"]`).forEach(item => {
-                    const visible = filter === "all" || item.dataset.category === filter;
-                    item.hidden = !visible;
-        
-                    if (!visible) {
-                        const expanded = item.querySelector(".entry-expanded");
-                        const toggle = item.querySelector(".entry-toggle");
-        
-                        if (expanded) expanded.hidden = true;
-                        if (toggle) toggle.textContent = "+";
-        
-                        item.classList.remove("open");
-                    }
-                });
-            });
-        });
-        function createEntry(item) {
-            const entry = document.createElement("div");
-            entry.className = "archive-entry archive-object filter-item";
-            entry.dataset.group = item.section;
-            entry.dataset.category = item.category || "";
-        
-            const metaParts = [];
-        
-            if (item.category) metaParts.push(item.category.toUpperCase());
-            if (item.year && item.section !== "piano") metaParts.push(item.year);
-        
-            const meta = metaParts.join(" · ");
-        
-            entry.innerHTML = `
-                <span class="entry-id">${item.id}</span>
-                <span class="entry-main">
-                    <span class="entry-title">${item.title}</span>
-                    <span class="entry-description">${item.short || ""}</span>
-                </span>
-                <span class="entry-meta">${meta}</span>
-                <button class="entry-toggle" type="button" aria-label="Show more information">+</button>
-                <div class="entry-expanded" hidden></div>
-            `;
-        
-            const expanded = entry.querySelector(".entry-expanded");
-            expanded.innerHTML = createExpandedContent(item);
-        
-            entry.addEventListener("click", event => {
-                if (event.target.closest(".document-link")) return;
-        
-                const wasOpen = !expanded.hidden;
-        
-                document.querySelectorAll(".archive-object").forEach(other => {
-                    const otherExpanded = other.querySelector(".entry-expanded");
-                    const otherToggle = other.querySelector(".entry-toggle");
-        
-                    if (otherExpanded) otherExpanded.hidden = true;
-                    if (otherToggle) otherToggle.textContent = "+";
-        
-                    other.classList.remove("open");
-                });
-        
-                if (!wasOpen) {
-                    expanded.hidden = false;
-                    entry.querySelector(".entry-toggle").textContent = "×";
-                    entry.classList.add("open");
-                }
-            });
-        
-            return entry;
-        }
-        
-        function createExpandedContent(item) {
-            let content = "";
-        
-            const mainText = item.description || item.comments;
-        
-            if (mainText) {
-                const label = item.comments && !item.description
-                    ? "COMMENTS"
-                    : "DESCRIPTION";
-        
-                content += `
-                    <div class="expanded-description">
-                        <span>${label}</span>
-                        <p>${mainText}</p>
-                    </div>
-                `;
-            }
-        
-            const metadata = [];
-        
-            if (item.year) metadata.push(["YEAR", item.year]);
-            if (item.author) metadata.push(["AUTHOR", item.author]);
-            if (item.source) metadata.push(["SOURCE", item.source]);
-            if (item.rating) metadata.push(["RATING", item.rating]);
-            if (item.composer) metadata.push(["COMPOSER", item.composer]);
-            if (item.work) metadata.push(["WORK", item.work]);
-            if (item.category) metadata.push(["CATEGORY", item.category.toUpperCase()]);
-            if (item.status) metadata.push(["STATUS", item.status]);
-        
-            if (item.topics && item.topics.length) {
-                metadata.push(["TOPICS", item.topics.join(" · ")]);
-            }
-        
-            if (metadata.length) {
-                content += `<div class="expanded-data">`;
-        
-                metadata.forEach(([label, value]) => {
-                    content += `<span>${label}</span><span>${value}</span>`;
-                });
-        
-                content += `</div>`;
-            }
-        
-            if (item.link) {
-                content += `
-                    <a class="document-link" href="${item.link}" target="_blank" rel="noopener">
-                        <span>${item.linkLabel || "OPEN DOCUMENT"}</span>
-                        <span>↗</span>
-                    </a>
-                `;
-            }
-
-            if (item.links && item.links.length) {
-                item.links.forEach(link => {
-                    content += `
-                        <a class="document-link" href="${link.url}" target="_blank" rel="noopener">
-                            <span>${link.label}</span>
-                            <span>↗</span>
-                        </a>
-                    `;
-                });
-            }
-        
-            return content;
-        }
-    
-    function renderArchive() {
-        const destinations = {
-            writing: document.getElementById("writingList"),
-            piano: document.getElementById("pianoList"),
-            noticing: document.getElementById("noticingList"),
-            project: document.getElementById("projectList"),
-            library: document.getElementById("libraryList")
-        };
-    
-        Object.values(destinations).forEach(destination => {
-            if (destination) destination.innerHTML = "";
-        });
-    
-        archive.forEach(item => {
-            const destination = destinations[item.section];
-            if (destination) destination.appendChild(createEntry(item));
-        });
-    
-        if (destinations.noticing && !archive.some(item => item.section === "noticing")) {
-            destinations.noticing.innerHTML = `
-                <div class="archive-entry empty-entry">
-                    <span class="entry-id">—</span>
-                    <span class="entry-main">
-                        <span class="entry-title">Nothing recorded yet.</span>
-                        <span class="entry-description">Presumably, I haven't noticed it.</span>
-                    </span>
-                    <span class="entry-meta">AWAITING OBSERVATION</span>
-                    <span class="entry-arrow">·</span>
-                </div>
-            `;
-        }
-    }
-    
-    renderArchive();
-    function updateArchiveStatus() {
-        const writingCount = archive.filter(item => item.section === "writing").length;
-        const observationCount = archive.filter(item => item.section === "noticing").length;
-        const pianoCount = archive.filter(item => item.section === "piano").length;
-        const projectCount = archive.filter(item => item.section === "project").length;
-        const libraryCount = archive.filter(item => item.section === "library").length;
-    
-        document.getElementById("writingCount").textContent = writingCount;
-        document.getElementById("observationCount").textContent = observationCount;
-        document.getElementById("projectCount").textContent = projectCount;
-        document.getElementById("libraryCount").textContent = libraryCount;
-    
-        document.getElementById("objectCount").textContent =
-            writingCount +
-            observationCount +
-            pianoCount +
-            projectCount +
-            libraryCount;
-    }
-    updateArchiveStatus();
-        /* SUBJECT M / LIVE EXPERIMENT */
-    
-    const elapsedDisplay = document.getElementById("subjectElapsed");
-    const subjectOutput = document.getElementById("subjectOutput");
-    
-    const SUBJECT_BASE_YEARS = 13_800_000_000;
-    const SUBJECT_BASE_DAYS = 73;
-    const SUBJECT_BASE_HOURS = 16;
-    const SUBJECT_BASE_MINUTES = 42;
-    const SUBJECT_BASE_SECONDS = 8;
-    
-    const subjectStart = new Date("2026-10-04T14:54:00+02:00").getTime();
-    
-    function getSubjectTime() {
-        const realElapsedSeconds = Math.floor(
-            (Date.now() - Number(subjectStart)) / 1000
-        );
-    
-        let totalSeconds =
-            SUBJECT_BASE_SECONDS +
-            SUBJECT_BASE_MINUTES * 60 +
-            SUBJECT_BASE_HOURS * 3600 +
-            SUBJECT_BASE_DAYS * 86400 +
-            realElapsedSeconds;
-    
-        const years = SUBJECT_BASE_YEARS + Math.floor(totalSeconds / (365 * 86400));
-        totalSeconds %= 365 * 86400;
-    
-        const days = Math.floor(totalSeconds / 86400);
-        totalSeconds %= 86400;
-    
-        const hours = Math.floor(totalSeconds / 3600);
-        totalSeconds %= 3600;
-    
-        const minutes = Math.floor(totalSeconds / 60);
-        const seconds = totalSeconds % 60;
-    
-        return `1.38 × 10¹⁰Y ${String(days).padStart(3, "0")}D ${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    }
-    
-    function updateSubjectTime() {
-        const time = getSubjectTime();
-        if (elapsedDisplay) {
-            elapsedDisplay.textContent = time;
-        }
-        document.querySelectorAll(".subject-time").forEach(element => {
-            element.textContent = time;
-        });
-    }
-    updateSubjectTime();
-    setInterval(updateSubjectTime, 1000);
-    
-    /* RANDOM TYPEWRITER OUTPUT */
-    
-    const subjectCharacters = "abcdefghijklmnopqrstuvwxyz     ";
-    
-    let subjectText = localStorage.getItem("subjectMOutput") || "";
-    
-    function randomSubjectCharacter() {
-        return subjectCharacters[
-            Math.floor(Math.random() * subjectCharacters.length)
-        ];
-    }
-    
-    function updateSubjectOutput() {
-        if (!subjectOutput) return;
-    
-        subjectOutput.textContent = subjectText;
-    
-        const container = subjectOutput.closest(".output-window");
-        const overflow = subjectOutput.scrollWidth - container.clientWidth;
-    
-        if (overflow > 0) {
-            subjectOutput.style.transform = `translateX(-${overflow}px)`;
-        } else {
-            subjectOutput.style.transform = "translateX(0)";
-        }
-    }
-    
-    function subjectType() {
-        if (!subjectOutput) return;
-    
-        subjectText += randomSubjectCharacter();
-    
-        /* Evita guardar una cadena infinita */
-        if (subjectText.length > 500) {
-            subjectText = subjectText.slice(-500);
-        }
-    
-        localStorage.setItem("subjectMOutput", subjectText);
-    
-        updateSubjectOutput();
-    
-        const nextKeystroke = 70 + Math.random() * 260;
-        setTimeout(subjectType, nextKeystroke);
-    }
-    
-    updateSubjectOutput();
-    subjectType();
-    
-    window.addEventListener("resize", updateSubjectOutput);
-        
-    </script>
-</body>
-</html>
+ </div></div>
+</header>
+<main class="wrap" id="page" tabindex="-1"></main>
+<footer class="wrap"><a href="#home">Anna Wilshusen Gaska</a><button id="lore">THE MONKEY IS STILL TYPING...</button><a class="infinity" href="portfolio.html" target="_blank" rel="noopener" aria-label="Portfolio">∞</a></footer>
+<dialog id="panel" aria-labelledby="heading">
+ <div class="pageStock">
+ <svg class="silhouette" viewBox="0 0 400 330" aria-hidden="true" fill="#382012">
+ <g class="littleM">
+ <path class="tail" d="M157 267C106 314 22 280 32 224C40 180 95 190 90 223C87 243 62 243 63 228" fill="none" stroke="#382012" stroke-width="14" stroke-linecap="round"/>
+ <path d="M180 145C146 152 125 194 117 239C106 283 142 300 181 291L245 291Q254 275 219 272Q256 230 195 230C206 200 215 160 180 145"/>
+ <g class="littleHead">
+ <circle cx="130" cy="111" r="29"/><circle cx="230" cy="108" r="25"/>
+ <path d="M144 140C116 104 138 53 176 50Q164 41 166 32Q180 42 195 41Q192 34 196 29Q202 41 212 46C242 55 252 92 242 112C269 141 227 169 190 164Q160 164 144 140"/>
+ </g>
+ <g fill="none" stroke="#382012" stroke-width="21" stroke-linecap="round">
+ <path class="pawFar" d="M192 175Q227 219 261 197Q276 193 299 208"/>
+ <path class="pawNear" d="M162 178Q192 248 230 215Q247 200 270 218"/>
+ </g>
+ <path d="M229 225L324 202L330 178H372L363 264H245Z"/>
+ <path d="M336 180L347 109L390 111L376 180Z"/>
+ <rect x="316" y="168" width="70" height="14" rx="6"/>
+ <path d="M226 262H390V272H226Z"/>
+ </g></svg>
+ <div class="rail">SUBJECT INFORMATION / FILE M<button id="close" aria-label="Close">×</button></div>
+ <div class="report" id="report" tabindex="0" role="region" aria-label="Subject M report">
+ <h2 id="heading">Subject M</h2>
+ <p class="note">One monkey, one typewriter and all the time in the universe.</p>
+ <dl><dt>SPECIES</dt><dd>Macaca sp.</dd><dt>LOCATION</dt><dd>ABOARD VESSEL M</dd><dt>COORDINATES</dt><dd>UNKNOWN</dd><dt>TIME ELAPSED</dt><dd id="duration"></dd><dt>TIME REMAINING</dt><dd>∞</dd><dt>AVAILABLE EQUIPMENT</dt><dd>1 × TYPEWRITER</dd></dl>
+ <h3>01 / The transmission</h3>
+ <p>M is aboard the little spacecraft drifting through the archive. We receive the keystrokes in order. So far, we have no way of knowing whether M is writing to us.</p>
+ 
+ <h3>02 / The infinite monkey theorem</h3>
+ <p>Pick a finite text. A sentence, a sonnet, even every page of this archive. If M chooses each key independently and every character in that text has a fixed, positive chance of being typed, the probability of eventually typing the text is one.</p>
+ <p>Our receiver only shows lowercase letters and spaces. Try a word that fits.</p>
+ <form id="watch"><label for="word">LISTEN FOR A WORD</label><div><input id="word" maxlength="16" required pattern="[a-zA-Z]{1,16}" value="me" autocomplete="off" spellcheck="false"><button>Listen</button></div></form>
+ <p id="result" role="status"></p>
+ <p class="friends"><a href="https://monkeys.zip/" target="_blank" rel="noopener">Meet M’s friends ↗</a></p>
+ <h3>03 / Observation log</h3>
+ <dl><dt>THIS VISIT</dt><dd id="keys"></dd><dt>LAST MATCH</dt><dd id="match"></dd><dt>OUTPUT</dt><dd>INDETERMINATE</dd><dt>CONSCIOUS INTENT</dt><dd>UNVERIFIABLE</dd><dt>ORIENTATION</dt><dd>UNRESOLVED</dd><dt>EXTERNAL ENVIRONMENT</dt><dd>UNRESOLVED</dd></dl>
+ <p class="note">Whether the subject understands what it produces remains outside the scope of this archive.</p>
+ </div>
+</div></dialog>
+<script src="archive.js?v=4"></script>
+<script src="room.js"></script>
+<script src="flight.js"></script>
+<script src="folders.js"></script>
+</body></html>

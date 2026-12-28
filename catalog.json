@@ -1,0 +1,7 @@
+---
+layout: null
+---
+[
+{% for file in site.static_files %}{% assign start = file.path | slice: 0, 9 %}{% if start == '/entries/' %}{{ file.path | jsonify }},{% endif %}{% endfor %}
+null
+]
