@@ -1,4 +1,49 @@
 const $=id=>document.getElementById(id);
+try{document.documentElement.classList.toggle('light',localStorage.getItem('awg-theme')==='light')}catch{}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function gravity(){
+ const sky=$('sky');
+ let frame=0,last=0,seconds=0,cursor=null;
+ const stars=Array.from({length:24},(_,i)=>{
+  const el=document.createElement('span');
+  sky.append(el);
+  el.style.width=el.style.height=(1.5+(i*7%11)/6)+'px';
+  return {el,i,x:(.06+i*.618034)%1,y:(.14+i*.381966+i*i*.137)%1,angle:i*2.39,dx:0,dy:0,light:0};
+ });
+ function render(now){
+  if(document.hidden)return;
+  const dt=last?Math.min(.05,(now-last)/1000):0;
+  last=now; seconds+=dt;
+  const w=innerWidth,h=innerHeight,count=w<600?11:w<1000?17:24;
+  const smooth=1-Math.exp(-dt*3);
+  for(const s of stars){
+   const {i,el,angle}=s;
+   el.hidden=i>=count;
+   if(el.hidden)continue;
+   const t=seconds*(.08+(i%5)*.016);
+   let x=w*s.x+Math.sin(angle+t)*Math.min(50,w*.08);
+   let y=h*s.y+Math.cos(angle+t*.83)*37;
+   const a=cursor?cursor.x-x:0,b=cursor?cursor.y-y:0;
+   const light=cursor?Math.exp(-(a*a+b*b)/38000):0;
+   s.dx+=(a*.38*light-s.dx)*smooth;s.dy+=(b*.38*light-s.dy)*smooth;
+   s.light+=(light-s.light)*smooth;
+   x+=s.dx;y+=s.dy;
+   const fade=Math.min(1,Math.max(0,(Math.abs(x-w/2)-w*.10)/(w*.25)));
+   const alpha=(.19+.23*fade+.09*Math.sin(t*2+angle))*(.62+.38*(i%3)/2);
+   el.style.opacity=Math.min(.85,alpha+s.light*.55);
+   el.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+(1+s.light*.24)+')';
+  }
+  if(!reduced.matches)frame=requestAnimationFrame(render);
+ }
+ function refresh(){cancelAnimationFrame(frame);last=0;render(performance.now())}
+ window.addEventListener('pointermove',e=>cursor={x:e.clientX,y:e.clientY},{passive:true});
+ document.addEventListener('pointerleave',()=>cursor=null);
+ document.addEventListener('visibilitychange',refresh);
+ reduced.addEventListener('change',refresh);
+ window.addEventListener('resize',()=>{if(reduced.matches)refresh()});
+ refresh();
+}
+gravity();
 const view=$('view'),pages=$('pages'),menu=$('menu');
 const params=new URLSearchParams(location.search);
 const file=params.get('file')||(params.get('id')==='P-002'?'files/scores/valse-etude.pdf':'files/scores/doctor-gradus.pdf');
@@ -24,12 +69,19 @@ function remember(){
 function arrange(at=position()){
  const w=view.clientWidth,h=view.clientHeight;
  double=layout===2||(layout===0&&w>h&&total>1);
- const width=(double?Math.min(w/2,h*ratio):w)*zoom;
+ const width=zoom*(double?Math.min(w/2,h*ratio):Math.min(w,h*ratio));
+ $('fit').textContent=Math.round(zoom*100)+'%';
+ $('minus').disabled=zoom<=.4;
+ $('plus').disabled=zoom>=2.2;
+ // Keep neighbouring sheets outside the visible spread while scrolling.
+ const gutter=Math.max(0,(w-width*(double?2:1))/2);
+ const top=Math.max(0,(h-width/ratio)/2);
+ view.style.clipPath='inset('+top+'px '+gutter+'px)';
  const height=width/ratio;
  unit=double?width:height;
  offset=double?Math.max(0,(w-2*width)/2):0;
  pages.classList.toggle('double',double);
- pages.style.padding=double?'0 '+offset+'px':'0';
+ pages.style.padding=double?'0 '+offset+'px':top+'px 0';
  pages.style.width=double?'max-content':width+'px';
  pages.style.height=double?Math.max(h,height)+'px':'auto';
  for(const el of pages.children){
@@ -59,8 +111,9 @@ $('layout').onclick=()=>{
  $('layout').textContent=['Auto','Single','Double'][layout];
  arrange();
 };
-$('plus').onclick=()=>{zoom=Math.min(2.2,zoom+.1);arrange()};
-$('minus').onclick=()=>{zoom=Math.max(1,zoom-.1);arrange()};
+$('plus').onclick=()=>{zoom=Math.min(2.2,Math.round(zoom*10+1)/10);arrange()};
+$('minus').onclick=()=>{zoom=Math.max(.4,Math.round(zoom*10-1)/10);arrange()};
+$('fit').onclick=()=>{zoom=1;arrange()};
 $('full').onclick=async()=>{
  const root=document.documentElement;
  try{
@@ -70,9 +123,9 @@ $('full').onclick=async()=>{
  }catch{message('For full screen on iPad, add this page to the Home Screen and open it there.')}
 };
 let tap;
-view.addEventListener('pointerdown',e=>{tap=e.isPrimary?[e.clientX,e.clientY,performance.now()]:null});
-view.addEventListener('pointercancel',()=>tap=null);
-view.addEventListener('pointerup',e=>{
+document.addEventListener('pointerdown',e=>{tap=e.isPrimary&&!e.target.closest('#menu,#error')?[e.clientX,e.clientY,performance.now()]:null});
+document.addEventListener('pointercancel',()=>tap=null);
+document.addEventListener('pointerup',e=>{
  if(!tap)return;
  const [x,y,t]=tap;tap=null;
  if(Math.hypot(e.clientX-x,e.clientY-y)>9||performance.now()-t>550)return;
@@ -144,24 +197,35 @@ async function load(){
 load().catch(fail);
 
 // A single deliberate wink advances one sheet, after the eye reopens.
+
 function winkDetector(){
- let armed=false,side='',start=0,restUntil=0,openSince=null;
- return (l,r,now)=>{
-  if(now<restUntil)return false;
-  if(l<.28&&r<.28){
-   const valid=armed&&side&&now-start>=320&&now-start<1600;
-   side='';
-   if(valid){armed=false;openSince=null;restUntil=now+900;return true}
-   if(openSince===null)openSince=now;
-   if(now-openSince>=200)armed=true;
+ let baseline,ready=false,openAt=null,side=0,start=0,last=0,rest=0,hits=0;
+ function reset(){ready=false;openAt=null;side=0;hits=0}
+ return (left,right,now)=>{
+  if(!Number.isFinite(left+right)||now-last>350){reset();baseline=null}
+  last=now;
+  if(!Number.isFinite(left+right)||now<rest)return false;
+  if(!baseline)baseline=[left,right];
+  const [l,r]=[left,right].map((v,i)=>{
+   if(v<baseline[i])baseline[i]=v;
+   return (v-baseline[i])/Math.max(.25,1-baseline[i]);
+  });
+  const high=Math.max(l,r),low=Math.min(l,r);
+  if(high<.24){
+   const valid=side&&hits>=2&&now-start>=210&&now-start<=1800;
+   side=0;hits=0;
+   if(valid){reset();rest=now+650;return true}
+   if(openAt===null)openAt=now;
+   if(now-openAt>=240)ready=true;
    return false;
   }
-  openSince=null;
-  if((l>.4&&r>.4)||!Number.isFinite(l+r)){armed=false;side='';return false}
-  const eye=l>.6&&r<.28?'L':r>.6&&l<.28?'R':'';
-  if(!armed||!eye)return false;
+  openAt=null;
+  if(low>.46||side&&now-start>1800){reset();return false}
+  if(!ready||high<.43||high-low<.27)return false;
+  const eye=l>r?1:2;
+  if(side&&side!==eye){reset();return false}
   if(!side){side=eye;start=now}
-  if(side!==eye||now-start>=1600){armed=false;side=''}
+  hits++;
   return false;
  };
 }
@@ -192,7 +256,7 @@ async function startCamera(){
   if(token!==generation){engine.close();return}
   detector=engine;
   let detect=winkDetector(),last=-1;
-  message('Keep both eyes open, then wink with one eye for half a second and reopen to advance.');
+  message('Look straight ahead with both eyes open for a second. Wink with either eye for half a second, then reopen to advance.');
   function scan(){
    if(token!==generation)return;
    try{
@@ -200,13 +264,13 @@ async function startCamera(){
      last=video.currentTime;
      const now=performance.now();
      const face=engine.detectForVideo(video,now).faceBlendshapes?.[0]?.categories;
-     if(!face)detect=winkDetector();
+     if(!face)detect(NaN,NaN,now);
      else{
       const blink=name=>face.find(c=>c.categoryName===name)?.score;
       if(detect(blink('eyeBlinkLeft'),blink('eyeBlinkRight'),now))turn(1);
      }
     }
-    timer=setTimeout(scan,65);
+    timer=setTimeout(scan,35);
    }catch{stopCamera();message('Wink detection stopped. Use the screen edges to turn pages.')}
   }
   scan();

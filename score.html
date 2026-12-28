@@ -8,7 +8,7 @@
 <title>Doctor Gradus ad Parnassum · Debussy</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:white;color:#352b29;font:15px system-ui}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui}
 #view{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;outline:none}
 #view::-webkit-scrollbar{display:none}
 #pages{display:flex;flex-direction:column;margin:auto;align-items:center}
@@ -24,18 +24,24 @@ button:hover,a:hover,button[aria-pressed=true]{background:#ffffff29}
 #info{font-size:13px;text-align:center;margin:5px 8px;max-width:82vw;line-height:1.45}
 #error{padding:10vh 8vw}#error a{text-decoration:underline}
 video{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+:root{--bg:#352b29;--fg:#f0e5df;--hi:#e1beb3;background:var(--bg)}
+:root.light{--bg:#f6eeea;--fg:#392d29;--hi:#784f41}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky span{position:absolute;background:var(--fg);border-radius:50%;box-shadow:0 0 4px var(--hi)}
+#fit{font-variant-numeric:tabular-nums;font-size:13px}
+button:disabled{opacity:.42}
 </style>
 </head>
 <body>
-<div id="view" tabindex="0" aria-label="Score. Tap the centre for controls, the edges to turn pages, or scroll freely."><div id="pages"></div></div>
+<div id="sky" aria-hidden="true"></div><div id="view" tabindex="0" aria-label="Score. Tap the centre for controls, the edges to turn pages, or scroll freely."><div id="pages"></div></div>
 <section id="menu" hidden><nav>
 <a href="index.html#piano" id="back">← Piano</a>
 <button id="prev" aria-label="Previous page">‹</button><span id="count"></span><button id="next" aria-label="Next page">›</button>
-<button id="layout">Auto</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+<button id="layout">Auto</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button>
 <button id="full">Full screen</button><button id="wink" aria-pressed="false">Wink</button><a id="pdf" href="files/scores/doctor-gradus.pdf" target="_blank" rel="noopener">PDF ↗</a>
 <button id="hide" aria-label="Hide controls">×</button></nav>
 <p id="info" role="status">Drag freely or tap either edge. Tap the centre to hide controls.</p></section>
 <div id="error" hidden>Could not load the score. <a id="fallback">Open PDF</a> · <a href="index.html#piano">Piano</a></div>
 <video id="video" muted playsinline></video>
-<script src="reader/score.js?v=6"></script>
+<script src="reader/score.js?v=8"></script>
 </body></html>

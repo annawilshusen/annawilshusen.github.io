@@ -327,3 +327,6 @@ article.writing{display:flex;flex-direction:column;flex:1;width:100%;margin:0}
  .identity .note,.identity .bio,.identity .stamp,.social{margin-block:7px}
  .wrap{padding-inline:max(env(safe-area-inset-left),env(safe-area-inset-right))}
 }
+@media(max-width:899px){
+ body:has(#bloom:not([hidden])) .cover .identity{margin-top:calc(min(91vw, 675px) * .76 + 10px)}
+}
