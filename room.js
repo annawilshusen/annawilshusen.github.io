@@ -15,7 +15,7 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const records=group=>archive.filter(o=>o.section===group);
 function scoreUrl(o){
  if(o.section!=='piano')return '';
- if(['P-001','P-002'].includes(o.id))return 'score.html?id='+o.id;
+ if(['P-001','P-002'].includes(o.id))return 'score.html?v=10&id='+o.id;
  const file=[o.link,...(o.links||[]).map(l=>l.url)].find(u=>u&&/^(entries|files)\/.*\.pdf$/i.test(u));
  return file?'score.html?'+new URLSearchParams({file,title:o.title}):'';
 }

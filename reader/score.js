@@ -155,7 +155,7 @@ function fail(){view.hidden=true;$('error').hidden=false}
 async function load(){
  const url=new URL(file,location.href);
  if(!/^(entries|files)\/.+\.pdf$/i.test(file)||url.origin!==location.origin)throw Error('Invalid PDF');
- $('pdf').href=$('fallback').href=file;
+ $('pdf').href=$('fallback').href=file==='files/scores/doctor-gradus.pdf'?'reader/doctor-gradus.pdf':file;
 
  let pdf;
  if(prepared){total=prepared.count;ratio=prepared.width/prepared.height;document.title=prepared.title}
