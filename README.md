@@ -31,7 +31,7 @@ La primera línea será el título. La segunda será el resumen. El resto será 
 | Filosofía | entries/writings/philosophy/ | W-006 |
 | Otros escritos | entries/writings/random/ | W-007 |
 | Maths | entries/maths/ | M-001 |
-| Piano | entries/piano/ | P-002 |
+| Piano | entries/piano/ | P-003 |
 | The Art of Noticing | entries/noticing/ | O-002 |
 | Projects | entries/projects/ | X-003 |
 | CV | entries/cv/ | CV.pdf |
@@ -60,3 +60,29 @@ La página #cv solo enlaza a entries/cv/CV.pdf. Reemplaza el archivo con el mism
 En Writings, la segunda línea de entry.txt solo se ve en la lista. Deja en blanco el resto para mostrar solo el título y el enlace inferior. Cuando quieras publicar el artículo en la web, escribe a partir de la tercera línea. Para escritos anteriores de archive.js, añade el campo webText al objeto correspondiente.
 
 W-001 muestra su resumen corto también dentro de la página del artículo.
+
+## Piano en el iPad
+
+P-001 se abre en score.html. Se usan cinco páginas de alta resolución obtenidas del PDF original de Debussy, con los márgenes blancos ajustados. Conserva el PDF en files/scores/doctor-gradus.pdf. Si cambias esta obra, también debes cambiar las páginas preparadas en reader/ o darle otro ID.
+
+Para añadir otra partitura, crea entries/piano/P-003/ con entry.txt y un PDF. No hace falta generar páginas. El visor usa PDF.js para las partituras nuevas. La licencia de PDF.js está en reader/LICENSE.txt.
+
+- Toca el centro para mostrar u ocultar el menú. Toca los bordes para retroceder o avanzar una hoja.
+- Auto se adapta a la orientación. Single conserva una columna continua incluso en horizontal. Double muestra dos páginas. Puedes detener el desplazamiento en cualquier punto. El lector recuerda la posición en el navegador.
+- Full screen solicita pantalla completa. Si Safari no lo permite, abre la partitura y usa Compartir → Añadir a pantalla de inicio. Abre el icono creado.
+- Wink es experimental. Requiere HTTPS, conexión y permiso para la cámara frontal. El navegador descarga MediaPipe Face Landmarker de jsDelivr y Google. El código analiza los fotogramas localmente y no los guarda ni los envía. Deja ambos ojos abiertos y después cierra uno durante medio segundo y vuelve a abrirlo para avanzar una página. Stop camera desactiva la cámara. También se apaga al ocultar o abandonar la página.
+
+Las fichas de archivo ya no muestran tablas de metadatos. El texto breve aparece bajo el título, seguido de los enlaces. Los textos largos aparecen después. Puedes seguir utilizando la segunda línea de entry.txt como resumen.
+
+## Fechas y partituras
+Las entradas originales indican únicamente el año 2026. Para una carpeta nueva puedes escribir una fecha ISO en la primera línea de entry.txt, antes del título. Ejemplo
+
+    2027-01-19
+    My title
+    A short introduction.
+
+    Full text.
+
+Si omites la fecha se consulta la fecha del primer commit de ese archivo en el repositorio público annawilshusen/annawilshusen.github.io. Se muestra en horario de Barcelona y se guarda en el navegador. Si GitHub limita las consultas o cambias la ruta, utiliza la fecha manual para garantizar que se conserva el día correcto.
+
+P-001 corresponde a Debussy y P-002 a Gillock. Las páginas preparadas para Gillock son reader/gillock-1.png a reader/gillock-4.png. Mantén los PDF originales. El siguiente identificador libre es P-003.

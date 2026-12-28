@@ -17,7 +17,7 @@ const archive = [
         section: "writing",
         category: "papers",
         title: "Estadística detrás de la impaciencia",
-        short: "How much of impatience can be explained by statistics?",
+        short: "What makes pedestrians cross on red? A study of 2,346 people at four crossings in La Sagrera.",
         description: "This is an observational study of the behaviour of 2,346 pedestrians at four crossings in La Sagrera, focusing on the factors that influence the decision to cross on a red light. Using proportions, graphs, χ² tests, and a logistic regression model, we examine the role of the street, time of day, number of lanes, bidirectionality, and group size.",
         year: "2026",
         status: "COMPLETE",
@@ -65,6 +65,7 @@ const archive = [
     },
     {
         id: "P-001",
+        year: "2026",
         section: "piano",
         category: "repertoire",
         title: "Doctor Gradus ad Parnassum",
@@ -72,9 +73,19 @@ const archive = [
         composer: "Claude Debussy",
         work: "Children's Corner, L. 113",
         status: "CURRENT REPERTOIRE",
-        comments: "Hi! Im still trying out some stuff",
+
         link: "",
         linkLabel: "OPEN SCORE"
+    },
+    {
+        id: "P-002",
+        section: "piano",
+        category: "repertoire",
+        year: "2026",
+        title: "Valse Étude",
+        composer: "William Gillock",
+        short: "William Gillock",
+        link: "files/scores/valse-etude.pdf"
     },
     {
         id: "O-001",

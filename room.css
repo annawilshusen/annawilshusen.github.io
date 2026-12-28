@@ -249,8 +249,8 @@ article .prose{white-space:pre-wrap;overflow-wrap:anywhere}
 #page:has(.writing){display:flex;flex-direction:column;flex:1}
 article.writing{display:flex;flex-direction:column;flex:1;width:100%;margin:0}
 .writing h1{font-size:clamp(23px,3vw,29px);line-height:1.16}
-.documents{margin-top:auto;position:sticky;bottom:0;background:var(--bg);transition:background-color .32s ease}
-.documents .more:last-child{border-bottom:0}
+.documents{margin:0 0 16px}
+.documents .more:last-child{border-bottom:1px solid var(--line)}
 .cv h2.mono{font:12px 'Courier New',monospace;letter-spacing:.07em;margin:34px 0 10px;color:var(--dim)}
 .cv .entry{grid-template-columns:52px 1fr 22px;align-items:baseline;border-top:1px solid var(--line);border-bottom:none}
 .cv .entry .id:first-child{grid-column:auto}
@@ -258,3 +258,72 @@ article.writing{display:flex;flex-direction:column;flex:1;width:100%;margin:0}
 .cv .bio{margin-top:0}
 
 .writing .abstract{color:var(--dim);font:italic 15px/1.5 Georgia,serif;max-width:56ch;margin:0 0 24px}
+
+/* Homecoming and mobile reading layout */
+#bloom{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#sky{transition:opacity .32s ease}
+.gather #sky{opacity:.18}
+#page,.top,footer{min-width:0}
+#browse{scroll-margin-top:calc(var(--chrome,90px) + 10px)}
+.year time{white-space:nowrap;letter-spacing:0}
+.entry{grid-template-columns:55px minmax(0,1fr) auto 22px}
+.writing .rail{justify-content:flex-start;gap:14px}
+.writing .rail .back{margin-right:auto}
+#page .entry .title,article h1,.prose,.more{overflow-wrap:anywhere}
+@media(max-width:700px){
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ header{padding-top:env(safe-area-inset-top)}
+ .wrap{width:min(88%,540px)}
+ .top,.strip{padding-inline:5vw}
+ .top{padding-top:2px;gap:0;grid-template-columns:auto 1fr}
+ .brand{font-size:11px;letter-spacing:.04em}
+ .tools{gap:7px}
+ #theme{height:42px;width:40px;padding:0 0 0 9px;border:0}
+ #theme svg{width:19px;height:19px}
+ nav{width:100%;display:flex;justify-content:space-between;font-size:clamp(9px,2.52vw,12px);letter-spacing:0}
+ nav a{position:relative;display:grid;place-items:center;min-height:42px;padding:4px 0 8px}
+ nav a[aria-current]:after{content:'';position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:currentColor}
+ .strip{height:23px}
+ .cover{padding:clamp(26px,6svh,70px) 0 8px}
+ .identity .stamp{font-size:clamp(8px,2.25vw,10px);margin:0 0 24px;letter-spacing:.025em}
+ .identity h1{font-size:clamp(38px,11.8vw,72px);line-height:1;letter-spacing:-.059em}
+ .identity h1 span{white-space:normal;text-wrap:balance}
+ .identity .bio{font-size:clamp(11px,3vw,13px);line-height:1.75;margin-top:22px}
+ .identity .note{font-size:clamp(18px,4.9vw,22px);max-width:29ch;line-height:1.35;margin-top:20px}
+ .social{gap:12px;width:100%;margin-top:24px}
+ .social a{justify-content:center;min-height:46px;padding:8px 18px;font-size:13px}
+ .scroll,.back,.more{min-height:46px;display:inline-flex;align-items:center}
+ .more{display:flex;padding-block:12px}
+ .scroll{margin-top:24px}
+ #browse{padding:24px 0 12px}
+ .folder{grid-template-columns:24px 1fr 22px;gap:5px 7px;padding:17px 0}
+ .folder .title{font-size:22px}
+ .folder .hint{font-size:14px}
+ .sectionHead{margin:18px 0 24px}
+ .sectionHead h1{font:normal clamp(31px,8.8vw,43px)/1.1 Baskerville,Georgia,serif;letter-spacing:-.04em}
+ .sectionHead .note{font-size:17px}
+ .filters{gap:6px;margin-bottom:16px}
+ .filters a{font-size:11px;padding:11px 9px;min-height:38px;letter-spacing:0}
+ .entry{display:grid;grid-template-columns:1fr auto 20px;align-items:center;gap:8px 5px;padding:18px 0}
+ .entry .id:first-child{grid-area:1/1}
+ .entry .year,.writing .year{display:inline}
+ .entry .year{grid-area:1/2/2/4;text-align:right}
+ .entry>span:nth-child(2){grid-area:2/1/3/3}
+ .entry .arrow{grid-area:2/3}
+ .entry .title{font-size:17px;line-height:1.32}
+ .entry .desc{font-size:14px;line-height:1.48}
+ .writing .rail{gap:9px;flex-wrap:wrap;padding:0}
+ .rail .year,.rail .back{font-size:10px}
+ .writing h1{line-height:1.16;font-size:25px;margin-top:26px}
+ .writing .abstract{font-size:16px}
+ footer{padding-bottom:22px}
+ footer a,#lore{min-height:36px;display:flex;align-items:center}
+ #ship{clip-path:circle(38%)}
+ #ship span{display:none}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .cover{padding-block:20px}
+ .identity h1{font-size:42px!important}
+ .identity .note,.identity .bio,.identity .stamp,.social{margin-block:7px}
+ .wrap{padding-inline:max(env(safe-area-inset-left),env(safe-area-inset-right))}
+}

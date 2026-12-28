@@ -13,7 +13,13 @@ const sections=[
 const num=n=>String(n).padStart(2,'0');
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const records=group=>archive.filter(o=>o.section===group);
-const link=o=>'#'+sections.find(s=>s[1]===o.section)[0]+'/'+o.id;
+function scoreUrl(o){
+ if(o.section!=='piano')return '';
+ if(['P-001','P-002'].includes(o.id))return 'score.html?id='+o.id;
+ const file=[o.link,...(o.links||[]).map(l=>l.url)].find(u=>u&&/^(entries|files)\/.*\.pdf$/i.test(u));
+ return file?'score.html?'+new URLSearchParams({file,title:o.title}):'';
+}
+const link=o=>scoreUrl(o)||'#'+sections.find(s=>s[1]===o.section)[0]+'/'+o.id;
 const arrow='<span class="arrow" aria-hidden="true">→</span>';
 function theme(light){
  root.classList.toggle('light',light);
@@ -55,6 +61,15 @@ function home(){
 }
 const writingGroup=o=>['physics','philosophy','random'].includes(o.category)?o.category:
  ['W-001','W-003','W-004'].includes(o.id)?'physics':'random';
+function dateLabel(o){
+ const value=o.uploaded||o.year;
+ if(!value)return '';
+ const label=value.length===4?value:new Date(value+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ return '<time datetime="'+esc(value)+'">'+esc(label)+'</time>';
+}
+function dateSlot(o){
+ return '<span class="id year" data-date="'+esc(o.section+'/'+o.id)+'">'+dateLabel(o)+'</span>';
+}
 function collection([key,group,title,hint],filter){
  const items=records(group);
  const choices=[['all','All',()=>true]];
@@ -69,37 +84,30 @@ function collection([key,group,title,hint],filter){
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
  <div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
- <div>${shown.map(o=>`<a class="entry" href="${link(o)}${current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span><span class="id year">${esc(o.year)}</span>${arrow}</a>`).join('')||empty}</div>`;
+ <div>${shown.map(o=>`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
 function curriculum(){
  $('page').innerHTML=`<article class="writing"><a class="back" href="#browse">← ARCHIVE</a>
  <h1>Curriculum vitae</h1>
- <a class="more" target="_blank" rel="noopener" href="entries/cv/CV.pdf">OPEN CV (PDF) <span>↗</span></a></article>`;
+ <p class="id"><time datetime="2026">2026</time></p>
+ <a class="more" target="_blank" rel="noopener" href="entries/cv/CV.pdf?v=6">OPEN CV (PDF) <span>↗</span></a></article>`;
 }
 function objectPage([key,group,title],o,filter){
  const links=[...(o.links||[])];
  if(o.link)links.unshift({url:o.link,label:o.linkLabel||'Open document'});
- if(group==='writing'){
-  $('page').innerHTML=`<article class="writing">
-   <div class="rail"><a class="back" href="#writings${filter?'?filter='+encodeURIComponent(filter):''}">← WRITINGS</a><span>OBJECT / ${esc(o.id)}</span></div>
-   <h1>${esc(o.title)}</h1>
-   ${o.id==='W-001'?'<p class="abstract">'+esc(o.short)+'</p>':''}
-   ${o.webText?'<p class="prose">'+esc(o.webText)+'</p>':''}
-   <div class="documents">${links.map(l=>`<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span>↗</span></a>`).join('')}</div>
-  </article>`;
-  return;
- }
- const fields=['year' ,'author','source','rating','composer','work','category','status','topics'];
- const data=fields.filter(k=>o[k]).map(k=>{
- const value=k==='category'&&group==='writing'?(writingGroup(o)==='random'?gibberish:writingGroup(o)):o[k];
- return '<dt>'+k.toUpperCase()+'</dt><dd>'+esc(Array.isArray(value)?value.join(' · '):value)+'</dd>';
- }).join('');
- $('page').innerHTML=`<article><div class="rail"><a class="back" href="#${key}${filter?'?filter='+encodeURIComponent(filter):''}">← ${title.toUpperCase()}</a><span>OBJECT / ${o.id}</span></div>
- <h1>${esc(o.title)}</h1><p class="note">${esc(o.short)}</p>
- <p class="prose">${esc(o.description||o.comments)}</p><dl>${data}</dl>
- ${links.map(l=>`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`).join('')}</article>`;
+ const score=scoreUrl(o);
+ if(score){location.replace(score);return}
+ const text=o.webText||(group==='writing'?'':o.description||o.comments);
+ $('page').innerHTML=`<article class="writing">
+  <div class="rail"><a class="back" href="#${key}${filter?'?filter='+encodeURIComponent(filter):''}">← ${title.toUpperCase()}</a><span>${esc(o.id)}</span>${dateSlot(o)}</div>
+  <h1>${esc(o.title)}</h1>
+  ${o.short?'<p class="abstract">'+esc(o.short)+'</p>':''}
+  ${links.length?'<div class="documents">'+links.map(l=>`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`).join('')+'</div>':''}
+  ${text?'<p class="prose">'+esc(text)+'</p>':''}
+ </article>`;
 }
 function route(){
+ const sameHome=!!document.querySelector("#page .home");
  const [path,query]=location.hash.slice(1).split('?');
  const [key,id]=path.split('/');
  const filter=new URLSearchParams(query).get('filter');
@@ -110,11 +118,11 @@ function route(){
  if(key==="cv")curriculum();
  else if(item)objectPage(section,item,filter);
  else if(section)collection(section,filter);
- else home();
+ else if(!sameHome)home();
  if(key==='browse'){
-  $('browse').scrollIntoView({block:'start'});
+  $('browse').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   $('browse').focus({preventScroll:true});
- }else window.scrollTo(0,0);
+ }else window.scrollTo({top:0,behavior:key==='home'&&sameHome&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
 }
 window.addEventListener('hashchange',()=>{route();if(location.hash!=='#browse')$('page').focus({preventScroll:true})});
 route();

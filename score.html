@@ -1,261 +1,41 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Score | AWG / ARCHIVE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<title>Doctor Gradus ad Parnassum · Debussy</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #e9e9e9;
-  color: #222;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #fff;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  border-bottom: 1px solid #ddd;
-}
-
-header a {
-  color: inherit;
-  text-decoration: none;
-  font-size: 12px;
-}
-
-h1 {
-  font-size: 15px;
-  margin: 0;
-}
-
-#composer {
-  font-size: 12px;
-  color: #777;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  background: #fff;
-  flex-wrap: wrap;
-}
-
-button {
-  background: white;
-  border: 1px solid #ccc;
-  padding: 9px 13px;
-  cursor: pointer;
-  border-radius: 4px;
-  color: #222;
-}
-
-#viewer {
-  height: calc(100dvh - 125px);
-  overflow: auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 12px;
-}
-
-canvas {
-  display: block;
-  max-width: none;
-  background: white;
-  box-shadow: 0 2px 12px #0002;
-}
-
-#viewer:fullscreen {
-  height: 100dvh;
-  background: #e9e9e9;
-}
-
-@media (max-width: 600px) {
-  header { padding: 10px; }
-  h1 { font-size: 13px; }
-  #viewer { height: calc(100dvh - 145px); }
-}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#352b29;font:15px system-ui}
+#view{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;outline:none}
+#view::-webkit-scrollbar{display:none}
+#pages{display:flex;flex-direction:column;margin:auto;align-items:center}
+#pages.double{flex-direction:row;height:100%;width:max-content}
+.sheet{flex:none;position:relative;overflow:hidden;background:white;box-shadow:0 0 0 .5px #ccc}
+.sheet img,.sheet canvas{position:absolute;display:block;max-width:none;pointer-events:none}
+#menu{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#352b29f7;color:#fff8ee;border-radius:12px;padding:7px;box-shadow:0 4px 20px #0002;width:max-content;max-width:96vw;max-height:85dvh;overflow:auto}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px}
+a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button,nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 11px;background:none;border:0;border-radius:7px}
+button:hover,a:hover,button[aria-pressed=true]{background:#ffffff29}
+#count{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+#info{font-size:13px;text-align:center;margin:5px 8px;max-width:82vw;line-height:1.45}
+#error{padding:10vh 8vw}#error a{text-decoration:underline}
+video{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-
-<header>
-  <a href="index.html#piano">← AWG / ARCHIVE</a>
-  <div>
-    <h1 id="title">Loading score...</h1>
-    <div id="composer"></div>
-  </div>
-</header>
-
-<div class="toolbar">
-  <button id="prev">←</button>
-  <span id="pageInfo">— / —</span>
-  <button id="next">→</button>
-  <button id="zoomOut">−</button>
-  <button id="zoomIn">+</button>
-  <button id="fullscreen">⛶</button>
-</div>
-
-<div id="viewer">
-  <canvas id="scoreCanvas"></canvas>
-</div>
-
-<script type="module">
-import * as pdfjsLib from
-"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
-
-const scores = {
-  "P-001": {
-    title: "Doctor Gradus ad Parnassum",
-    composer: "Claude Debussy",
-    file: "files/scores/doctor-gradus.pdf"
-  }
-};
-
-const params = new URLSearchParams(location.search);
-const id = params.get("id");
-const score = scores[id];
-
-const canvas = document.getElementById("scoreCanvas");
-const ctx = canvas.getContext("2d");
-const viewer = document.getElementById("viewer");
-
-let pdf = null;
-let pageNumber = 1;
-let zoom = 1;
-let renderTask = null;
-
-async function renderPage() {
-  if (!pdf) return;
-
-  if (renderTask) {
-    renderTask.cancel();
-    try { await renderTask.promise; } catch (e) {}
-  }
-
-  const page = await pdf.getPage(pageNumber);
-  const base = page.getViewport({ scale: 1 });
-  const availableWidth = Math.max(100, viewer.clientWidth - 24);
-  const scale = (availableWidth / base.width) * zoom;
-  const viewport = page.getViewport({ scale });
-
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = Math.floor(viewport.width * pixelRatio);
-  canvas.height = Math.floor(viewport.height * pixelRatio);
-  canvas.style.width = viewport.width + "px";
-  canvas.style.height = viewport.height + "px";
-
-  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-  renderTask = page.render({
-    canvasContext: ctx,
-    viewport
-  });
-
-  try {
-    await renderTask.promise;
-  } catch (e) {
-    if (e.name !== "RenderingCancelledException") {
-      console.error(e);
-    }
-  }
-
-  document.getElementById("pageInfo").textContent =
-    pageNumber + " / " + pdf.numPages;
-
-  viewer.scrollTop = 0;
-  viewer.scrollLeft = 0;
-}
-
-async function changePage(delta) {
-  if (!pdf) return;
-  const next = pageNumber + delta;
-  if (next < 1 || next > pdf.numPages) return;
-  pageNumber = next;
-  await renderPage();
-}
-
-document.getElementById("prev").onclick =
-  () => changePage(-1);
-
-document.getElementById("next").onclick =
-  () => changePage(1);
-
-document.getElementById("zoomIn").onclick = async () => {
-  zoom = Math.min(3, zoom + 0.2);
-  await renderPage();
-};
-
-document.getElementById("zoomOut").onclick = async () => {
-  zoom = Math.max(0.5, zoom - 0.2);
-  await renderPage();
-};
-
-document.getElementById("fullscreen").onclick = async () => {
-  if (document.fullscreenElement) {
-    await document.exitFullscreen();
-  } else if (viewer.requestFullscreen) {
-    await viewer.requestFullscreen();
-  }
-};
-
-document.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") changePage(1);
-  if (e.key === "ArrowLeft") changePage(-1);
-});
-
-let touchStartX = 0;
-
-viewer.addEventListener("touchstart", e => {
-  touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-
-viewer.addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(dx) > 80) {
-    changePage(dx < 0 ? 1 : -1);
-  }
-}, { passive: true });
-
-async function init() {
-  if (!score) {
-    document.getElementById("title").textContent =
-      "Score not found";
-    return;
-  }
-
-  document.getElementById("title").textContent = score.title;
-  document.getElementById("composer").textContent = score.composer;
-
-  try {
-    pdf = await pdfjsLib.getDocument(score.file).promise;
-    await renderPage();
-  } catch (error) {
-    document.getElementById("title").textContent =
-      "Unable to load score";
-    console.error(error);
-  }
-}
-
-document.addEventListener("fullscreenchange", renderPage);
-window.addEventListener("resize", renderPage);
-
-init();
-</script>
-</body>
-</html>
+<div id="view" tabindex="0" aria-label="Score. Tap the centre for controls, the edges to turn pages, or scroll freely."><div id="pages"></div></div>
+<section id="menu" hidden><nav>
+<a href="index.html#piano" id="back">← Piano</a>
+<button id="prev" aria-label="Previous page">‹</button><span id="count"></span><button id="next" aria-label="Next page">›</button>
+<button id="layout">Auto</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+<button id="full">Full screen</button><button id="wink" aria-pressed="false">Wink</button><a id="pdf" href="files/scores/doctor-gradus.pdf" target="_blank" rel="noopener">PDF ↗</a>
+<button id="hide" aria-label="Hide controls">×</button></nav>
+<p id="info" role="status">Drag freely or tap either edge. Tap the centre to hide controls.</p></section>
+<div id="error" hidden>Could not load the score. <a id="fallback">Open PDF</a> · <a href="index.html#piano">Piano</a></div>
+<video id="video" muted playsinline></video>
+<script src="reader/score.js?v=6"></script>
+</body></html>
