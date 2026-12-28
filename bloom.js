@@ -1,86 +1,77 @@
-// Two spiral rosettes. Each successive contour contracts and turns.
+// Each petal traces one lobe of r = cos(5θ), sampled by arc length.
 (()=>{
  const canvas=$('bloom'),ctx=canvas.getContext('2d'),tau=2*Math.PI;
- let frame,flowers=[],exit=null,started=0,cover;
- const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ let cover,frame,started,previous,points=[],width;
  function clear(){
-  cancelAnimationFrame(frame);canvas.style.opacity="0";flowers=[];exit=null;
+  cancelAnimationFrame(frame);canvas.style.opacity='0';points=[];previous=null;
  }
  function layout(){
-  if(!cover?.isConnected)return;
-  const width=canvas.getBoundingClientRect().width;
+  width=canvas.getBoundingClientRect().width;
   if(!width)return;
-  const height=width*.76;
   const scale=Math.min(3,devicePixelRatio||1);
-  canvas.width=width*scale;canvas.height=height*scale;
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(width*.76*scale);
   ctx.setTransform(scale,0,0,scale,0,0);
-  flowers=[[.258,.478,.203,-1],[.683,.29,.26,1]].map(([x,y,r,d],index)=>{
-   const points=[];
-   function add(a,b,delay,size,color){
-    const phase=points.length*2.39996;
-    points.push({x:a*r*width,y:b*r*width,delay,size,phase,color});
-   }
-   for(let layer=0;layer<10;layer++){
-    const radius=.765**layer;
-    const steps=Math.max(38,Math.round(2.85*radius*r*width));
-    for(let i=0;i<steps;i++){
-     const u=i/steps,t=u*tau;
-     const length=radius*(.785+.205*Math.cos(5*t)+.026*Math.cos(10*t+.8));
-     const angle=d*(t+.36*layer+.21*Math.sin(5*t+.65))-.98;
-     add(length*Math.cos(angle),length*Math.sin(angle),.27*(9-layer)+u*.8+index*.47,
-       .48+.38*radius+.22*Math.cos(i*2.4),layer%3===1?1:0);
-    }
-   }
-   for(let i=0;i<130;i++){
-    const u=i/130,a=d*(u*7.9+1.6),q=1.16*Math.exp(-.32*u*7.9);
-    add(d*1.04+q*Math.cos(a),-.46+q*Math.sin(a),3.1+u*1.7,.52,2);
-   }
-   return {x:x*width,y:y*width,r:r*width,points};
-  });
  }
  function bloom(){
   clear();cover=document.querySelector('.identity');
   if(!cover||!ctx)return;
-  cover.prepend(canvas);canvas.hidden=false;canvas.style.opacity="1";layout();started=performance.now();
-  function paint(now){
-   if(!cover.isConnected){clear();return}
-   const still=reduced.matches,t=still?8:(now-started)/1000;
-   const out=exit===null?0:still?1:ease((now-exit)/950);
-   if(out>=1){clear();return}
-   const colors=root.classList.contains('light')?['#a63555','#874724','#955a28']:['#ffa8bb','#ffe5be','#edc68d'];
-   ctx.clearRect(0,0,canvas.width,canvas.height);
-   for(const f of flowers){
-    ctx.save();ctx.translate(f.x,f.y);
-    ctx.rotate(.045*Math.sin(t*.58+f.x));
-    for(const p of f.points){
-     const u=ease((t+.65-p.delay)/2.45);
-     if(!u)continue;
-     const a=p.phase+(1-u)*2.8,drift=f.r*((1-u)*1.32+out*.8);
-     const x=p.x+drift*Math.cos(a),y=p.y+drift*Math.sin(a);
-     const pulse=.81+.19*Math.cos(t*2+p.phase);
-     ctx.fillStyle=colors[p.color];
-     ctx.globalAlpha=u*(1-out)*pulse*(p.color===2?.66:1);
-     ctx.beginPath();ctx.arc(x,y,p.size*1.22,0,tau);ctx.fill();
+  cover.prepend(canvas);canvas.hidden=false;canvas.style.opacity='1';layout();
+  started=performance.now();
+  for(const [x,y,r,rotation,delay] of [[.244,.477,.194,-1.34,.19],[.683,.303,.268,-1.67,0]]){
+   for(let i=0;i<5;i++){
+    const angle=rotation+i*tau/5;
+    let last=null;
+    for(let j=0;j<=640;j++){
+     const a=(j/640-.5)*Math.PI/5,d=r*Math.cos(5*a);
+     if(d<.024)continue;
+     const px=x+d*Math.cos(angle+a),py=y+d*Math.sin(angle+a);
+     if(last&&Math.hypot(px-last.x,py-last.y)<.011)continue;
+     last={x:px,y:py,at:delay+i*.145+j/640*.67};
+     points.push(last);
     }
-    ctx.restore();
    }
-   if(!still)frame=requestAnimationFrame(paint);
+   points.push({x,y,at:delay});
   }
-  frame=requestAnimationFrame(paint);
+  paint();
  }
- function dismiss(e){
-  if(!flowers.length||exit!==null)return;
-  if(!reduced.matches && performance.now()-started<7250)return;
-  if(e.type==='pointermove' && e.pointerType==='touch')return;
-  const b=canvas.getBoundingClientRect();
-  if(flowers.some(f=>Math.hypot(e.clientX-b.left-f.x,e.clientY-b.top-f.y)<f.r)){
-   if(reduced.matches)clear();else exit=performance.now();
+ function paint(){
+  cancelAnimationFrame(frame);
+  if(!cover?.isConnected){clear();return}
+  const t=reduced.matches?3:(performance.now()-started)/1000;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle=getComputedStyle(root).getPropertyValue('--hi').trim()||'#e1beb3';
+  ctx.beginPath();
+  for(const p of points){
+   if(p.gone||t<p.at)continue;
+   const size=Math.min(1.05,width*.0032)*Math.min(1,(t-p.at)*14);
+   ctx.moveTo(p.x*width+size,p.y*width);
+   ctx.arc(p.x*width,p.y*width,size,0,tau);
   }
+  ctx.fill();
+  if(t<1.75)frame=requestAnimationFrame(paint);
  }
- document.addEventListener('pointermove',dismiss,{passive:true});
- document.addEventListener('pointerdown',dismiss,{passive:true});
- window.addEventListener('resize',()=>{if(flowers.length)reduced.matches?bloom():layout()});
- reduced.addEventListener('change',()=>{if(flowers.length)bloom()});
+ function erase(e){
+  if(!points.length||!width||!cover?.isConnected)return;
+  const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  const radius=e.pointerType==='touch'?22:14;
+  const now=performance.now(),t=reduced.matches?3:(now-started)/1000;
+  const prev=previous&&previous.id===e.pointerId&&now-previous.time<120?previous:{x,y};
+  previous={x,y,id:e.pointerId,time:now};
+  const dx=x-prev.x,dy=y-prev.y;
+  let changed=false;
+  for(const p of points){
+   if(p.gone||p.at>t)continue;
+   const a=p.x*width-prev.x,c=p.y*width-prev.y;
+   const u=Math.max(0,Math.min(1,(a*dx+c*dy)/(dx*dx+dy*dy||1)));
+   if(Math.hypot(a-u*dx,c-u*dy)<radius){p.gone=true;changed=true}
+  }
+  if(changed)paint();
+ }
+ for(const type of ['pointermove','pointerdown'])document.addEventListener(type,erase,{passive:true});
+ for(const type of ['pointerleave','pointerup','pointercancel'])document.addEventListener(type,()=>previous=null);
+ window.addEventListener('resize',()=>{if(points.length){layout();paint()}});
+ new MutationObserver(()=>{if(points.length)paint()}).observe(root,{attributes:true,attributeFilter:['class']});
+ reduced.addEventListener('change',()=>{if(points.length)paint()});
  function sync(){
   const identity=document.querySelector('.identity');
   if(!identity){clear();cover=null;return}
