@@ -196,7 +196,7 @@ async function load(){
 }
 load().catch(fail);
 
-// A single deliberate wink advances one sheet, after the eye reopens.
+// A deliberate wink turns one sheet, after the eye reopens.
 
 let sensitive=false;
 function winkDetector(){
@@ -208,9 +208,10 @@ function winkDetector(){
   if(now<rest||!Number.isFinite(l+r))return false;
   const high=Math.max(l,r),low=Math.min(l,r);
   if(high<(sensitive?.14:.18)){
+   const direction=side===1?-1:1;
    const turnPage=side&&hits>=3&&now-start>=200&&now-start<1800;
    side=hits=0;
-   if(turnPage){reset();rest=now+550;return true}
+   if(turnPage){reset();rest=now+550;return direction}
    if(openAt===null)openAt=now;
    if(now-openAt>=200)armed=true;
    return false;
@@ -260,6 +261,15 @@ $('sensitive').onclick=()=>{
  $('sensitive').setAttribute('aria-pressed',String(sensitive));
  controls(true);
 };
+let swapEyes=false;
+try{swapEyes=localStorage.getItem('awg-swap-eyes')==='1'}catch{}
+$('swap').setAttribute('aria-pressed',String(swapEyes));
+$('swap').onclick=()=>{
+ swapEyes=!swapEyes;
+ $('swap').setAttribute('aria-pressed',String(swapEyes));
+ try{localStorage.setItem('awg-swap-eyes',swapEyes?'1':'0')}catch{}
+ controls(true);
+};
 const video=$('video'),wink=$('wink');
 let generation=0,stream,detector,timer,active=false;
 function stopCamera(){
@@ -288,7 +298,7 @@ async function startCamera(){
   detector=engine;
   let detect=winkDetector(),last=-1;
   const readEyes=eyeReader();$('eyes').hidden=false;
-  message('Look straight ahead with both eyes open for a second. Wink with either eye for half a second, then reopen to advance.');
+  message('Look straight ahead with both eyes open for a second. Hold a wink for half a second, then reopen. Left goes back, right goes forward.');
   function scan(){
    if(token!==generation)return;
    try{
@@ -300,9 +310,10 @@ async function startCamera(){
       $('levels').textContent=values?'Keep both eyes open…':'No face detected';
       detect(NaN,NaN,now);
      }else{
-      const [l,r]=values;
+      const [l,r]=swapEyes?[values[1],values[0]]:values;
       $('levels').textContent='Left '+Math.round(100*l)+'% · Right '+Math.round(100*r)+'% closed';
-      if(detect(l,r,now))turn(1);
+      const direction=detect(l,r,now);
+      if(direction)turn(direction);
      }
     }
     timer=setTimeout(scan,35);

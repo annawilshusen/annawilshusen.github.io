@@ -1,14 +1,14 @@
-// Each petal traces one lobe of r = cos(5θ), sampled by arc length.
+// Two harmonics with a 1:6 frequency ratio give five interlaced loops.
 (()=>{
  const canvas=$('bloom'),ctx=canvas.getContext('2d'),tau=2*Math.PI;
- let cover,frame,started,previous,points=[],width;
+ let cover,frame,started,last,points=[],width,cursor=null,ink;
  function clear(){
-  cancelAnimationFrame(frame);canvas.style.opacity='0';points=[];previous=null;
+  cancelAnimationFrame(frame);canvas.style.opacity='0';points=[];cursor=null;
  }
  function layout(){
   width=canvas.getBoundingClientRect().width;
   if(!width)return;
-  const scale=Math.min(3,devicePixelRatio||1);
+  const scale=Math.min(3,Math.max(2,devicePixelRatio||1));
   canvas.width=Math.round(width*scale);canvas.height=Math.round(width*.76*scale);
   ctx.setTransform(scale,0,0,scale,0,0);
  }
@@ -16,62 +16,80 @@
   clear();cover=document.querySelector('.identity');
   if(!cover||!ctx)return;
   cover.prepend(canvas);canvas.hidden=false;canvas.style.opacity='1';layout();
-  started=performance.now();
-  for(const [x,y,r,rotation,delay] of [[.244,.477,.194,-1.34,.19],[.683,.303,.268,-1.67,0]]){
-   for(let i=0;i<5;i++){
-    const angle=rotation+i*tau/5;
-    let last=null;
-    for(let j=0;j<=640;j++){
-     const a=(j/640-.5)*Math.PI/5,d=r*Math.cos(5*a);
-     if(d<.024)continue;
-     const px=x+d*Math.cos(angle+a),py=y+d*Math.sin(angle+a);
-     if(last&&Math.hypot(px-last.x,py-last.y)<.011)continue;
-     last={x:px,y:py,at:delay+i*.145+j/640*.67};
-     points.push(last);
+  started=last=performance.now();
+  for(const [x,y,r,rot,delay,spin] of [[.244,.477,.194,-1.34,.14,-1],[.683,.303,.268,-1.67,0,1]]){
+   for(let layer=0;layer<5;layer++){
+    const a=.53+.036*layer,b=1-a,scale=r*(1-.067*layer);
+    let prev=null;
+    for(let i=0;i<3200;i++){
+     const u=i/3200,t=tau*u,angle=rot+spin*(t+layer*.061);
+     const px=x+scale*(a*Math.cos(angle)+b*Math.cos(angle+spin*5*t));
+     const py=y+scale*(a*Math.sin(angle)+b*Math.sin(angle+spin*5*t));
+     if(prev&&Math.hypot(px-prev.x,py-prev.y)<.0076)continue;
+     prev={x:px,y:py,at:delay+.081*layer+u*.88,dx:0,dy:0,vx:0,vy:0};
+     points.push(prev);
     }
    }
-   points.push({x,y,at:delay});
   }
-  paint();
+  refresh();
+ }
+ function refresh(){
+  ink=getComputedStyle(root).getPropertyValue('--hi').trim()||'#e1beb3';
+  if(points.length)paint();
  }
  function paint(){
   cancelAnimationFrame(frame);
   if(!cover?.isConnected){clear();return}
-  const t=reduced.matches?3:(performance.now()-started)/1000;
+  const now=performance.now(),dt=Math.min(.032,(now-last)/1000);
+  last=now;
+  const t=reduced.matches?3:(now-started)/1000;
+  let moving=false;
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle=getComputedStyle(root).getPropertyValue('--hi').trim()||'#e1beb3';
-  ctx.beginPath();
+  ctx.fillStyle=ink;
+  const radius=Math.min(.64,width*.00205);
   for(const p of points){
-   if(p.gone||t<p.at)continue;
-   const size=Math.min(1.05,width*.0032)*Math.min(1,(t-p.at)*14);
-   ctx.moveTo(p.x*width+size,p.y*width);
-   ctx.arc(p.x*width,p.y*width,size,0,tau);
+   if(t<p.at)continue;
+   const x=p.x*width,y=p.y*width;
+   let tx=0,ty=0;
+   if(cursor&&!reduced.matches){
+    const a=x-cursor.x,b=y-cursor.y,q=(a*a+b*b)/2304;
+    if(q<5){
+     const f=Math.exp(-q);
+     tx=f*(.48*a-.73*b+cursor.dx);
+     ty=f*(.48*b+.73*a+cursor.dy);
+    }
+   }
+   // Damped spring with a tangential current and a short pointer wake.
+   p.vx+=(185*(tx-p.dx)-20*p.vx)*dt;
+   p.vy+=(185*(ty-p.dy)-20*p.vy)*dt;
+   p.dx+=p.vx*dt;p.dy+=p.vy*dt;
+   if(Math.abs(tx-p.dx)+Math.abs(ty-p.dy)+Math.abs(p.vx)+Math.abs(p.vy)>.025)moving=true;
+   else {p.dx=tx;p.dy=ty;p.vx=p.vy=0}
+   const size=radius*Math.min(1,(t-p.at)*11);
+   ctx.beginPath();
+   ctx.arc(x+p.dx,y+p.dy,size,0,tau);ctx.fill();
   }
-  ctx.fill();
-  if(t<1.75)frame=requestAnimationFrame(paint);
+  if(cursor){cursor.dx*=Math.exp(-dt*9);cursor.dy*=Math.exp(-dt*9)}
+  if(t<1.5||moving)frame=requestAnimationFrame(paint);
  }
- function erase(e){
-  if(!points.length||!width||!cover?.isConnected)return;
-  const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
-  const radius=e.pointerType==='touch'?22:14;
-  const now=performance.now(),t=reduced.matches?3:(now-started)/1000;
-  const prev=previous&&previous.id===e.pointerId&&now-previous.time<120?previous:{x,y};
-  previous={x,y,id:e.pointerId,time:now};
-  const dx=x-prev.x,dy=y-prev.y;
-  let changed=false;
-  for(const p of points){
-   if(p.gone||p.at>t)continue;
-   const a=p.x*width-prev.x,c=p.y*width-prev.y;
-   const u=Math.max(0,Math.min(1,(a*dx+c*dy)/(dx*dx+dy*dy||1)));
-   if(Math.hypot(a-u*dx,c-u*dy)<radius){p.gone=true;changed=true}
-  }
-  if(changed)paint();
+ function wake(){
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(paint);
  }
- for(const type of ['pointermove','pointerdown'])document.addEventListener(type,erase,{passive:true});
- for(const type of ['pointerleave','pointerup','pointercancel'])document.addEventListener(type,()=>previous=null);
- window.addEventListener('resize',()=>{if(points.length){layout();paint()}});
- new MutationObserver(()=>{if(points.length)paint()}).observe(root,{attributes:true,attributeFilter:['class']});
- reduced.addEventListener('change',()=>{if(points.length)paint()});
+ function release(){if(cursor){cursor=null;wake()}}
+ function flow(e){
+  if(!points.length||reduced.matches)return;
+  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  if(x<0||y<0||x>width||y>width*.76){release();return}
+  const limit=v=>Math.max(-18,Math.min(18,v));
+  cursor={x,y,dx:cursor?limit(x-cursor.x):0,dy:cursor?limit(y-cursor.y):0};
+  wake();
+ }
+ for(const type of ['pointermove','pointerdown'])document.addEventListener(type,flow,{passive:true});
+ for(const type of ['pointerleave','pointerup','pointercancel'])document.addEventListener(type,release);
+ window.addEventListener('scroll',release,{passive:true});
+ window.addEventListener('resize',()=>{if(points.length){cursor=null;layout();paint()}});
+ new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['class']});
+ reduced.addEventListener('change',()=>{cursor=null;refresh()});
  function sync(){
   const identity=document.querySelector('.identity');
   if(!identity){clear();cover=null;return}
