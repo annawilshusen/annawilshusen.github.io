@@ -1,57 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <title>Object Not Found — AWG Archive</title>
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body class="error-body">
-
-    <header class="topbar">
-        <a class="archive-name" href="/">AWG / ARCHIVE</a>
-        <span></span>
-        <span>QUERY STATUS: FAILED</span>
-    </header>
-
-    <main class="error-page">
-        <div class="error-code">
-            ERROR 404<br>
-            OBJECT ID: UNKNOWN<br>
-            ARCHIVE: ACCESSIBLE
-        </div>
-
-        <section class="error-content">
-            <p class="section-label">ARCHIVE QUERY FAILED</p>
-
-            <h1 class="error-title">
-                OBJECT<br>
-                NOT FOUND.
-            </h1>
-
-            <p class="error-intro">
-                The requested information may:
-            </p>
-
-            <div class="error-reasons">
-                <span>01</span><span>not exist</span>
-                <span>02</span><span>have been moved</span>
-                <span>03</span><span>not yet have been produced</span>
-                <span>04</span><span>have been produced by Subject M and not recognized</span>
-            </div>
-
-            <a class="error-return" href="/">
-                ← RETURN TO ARCHIVE
-            </a>
-        </section>
-    </main>
-
-    <footer>
-        <span>ANNA WILSHUSEN GASKA</span>
-        <span>THE ABSENCE OF INFORMATION IS ALSO INFORMATION.</span>
-        <span>∞</span>
-    </footer>
-
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 · Anna Wilshusen Gaska</title>
+<link rel="stylesheet" href="/room.css?v=16">
+<style>
+body.error-page{min-height:100vh;display:flex;flex-direction:column}
+.error-page header{border-bottom:1px solid var(--line)}
+.error-page .top{width:min(91%,675px);margin:auto}
+.error-page main{flex:1;display:grid;align-content:center;padding-block:55px;min-height:65vh;position:relative}
+.error-page h1{font:400 clamp(56px,12vw,100px)/.93 Baskerville,Georgia,serif;letter-spacing:-.06em;margin:22px 0}
+.error-page .note{max-width:36ch;margin:0 0 34px}
+.error-page .rail{width:100%}
+.error-page footer{margin-top:auto}
+#lost-stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#lost-stars i{position:absolute;background:var(--hi);border-radius:50%;box-shadow:0 0 4px var(--hi);animation:glow 4s infinite alternate}
+@keyframes glow{from{opacity:.15}to{opacity:.6}}
+@media(prefers-reduced-motion:reduce){#lost-stars i{animation:none}}
+</style></head>
+<body class="error-page"><div id="lost-stars" aria-hidden="true"></div>
+<header><div class="top"><a class="brand" href="/">AWG / ARCHIVE</a><span class="id">QUERY STATUS: FAILED</span></div></header>
+<main class="wrap"><div class="rail"><span>ERROR 404</span><span>OBJECT ID: UNKNOWN</span></div><h1>Object not found.</h1><p class="note">The requested information may not yet have been produced by Subject M.</p><a class="back" href="/#browse">← RETURN TO ARCHIVE</a></main>
+<footer class="wrap"><a href="/">Anna Wilshusen Gaska</a><span>THE MONKEY IS STILL TYPING...</span><a class="infinity" href="/portfolio.html" aria-label="Infinite monkey theorem">∞</a></footer>
+<script>try{document.documentElement.classList.toggle('light',localStorage.getItem('awg-theme')==='light')}catch{};const sky=document.getElementById('lost-stars');for(let i=0;i<30;i++){const s=document.createElement('i');s.style.cssText='left:'+((i*61.8034+10)%100)+'%;top:'+((i*i*13.7+17)%100)+'%;width:'+ (1+i%3)+'px;height:'+(1+i%3)+'px;animation-delay:-'+i*.27+'s';sky.append(s)}</script>
+</body></html>

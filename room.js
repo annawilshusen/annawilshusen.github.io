@@ -67,6 +67,15 @@ function dateLabel(o){
  const label=value.length===4?value:new Date(value+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
  return '<time datetime="'+esc(value)+'">'+esc(label)+'</time>';
 }
+const randomYears={};
+function randomYear(id){
+ if(!randomYears[id]){
+  const stored=read('awg-unknown-year-'+id);
+  randomYears[id]=/^\d{4}$/.test(stored||'')?stored:String(Math.floor(Math.random()*10000)).padStart(4,'0');
+  save('awg-unknown-year-'+id,randomYears[id]);
+ }
+ return randomYears[id];
+}
 function dateSlot(o){
  return '<span class="id year" data-date="'+esc(o.section+'/'+o.id)+'">'+dateLabel(o)+'</span>';
 }
@@ -75,14 +84,16 @@ const openMarginalia=new Set();
 function pianoRow(o){
  const detail=o.marginalia||o.arrangement,open=openMarginalia.has(o.id),label=o.arrangement?'Source':'Marginalia';
  const url=esc(link(o));
- const year=String(o.period||'').match(/(?:19|20)\d{2}/)?.[0]||'';
+ const knownYear=String(o.period||'').match(/(?:19|20)\d{2}/)?.[0],year=knownYear||randomYear(o.id);
  return `<div class="piece"><div class="piano-entry">
  <span class="id">${esc(o.id)}</span><a class="piano-name" href="${url}"><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.composer||unknownPianoAuthor)}</span></a>
  ${detail?`<button class="marginalia-toggle" type="button" aria-expanded="${open}" aria-controls="detail-${esc(o.id)}" aria-label="${label} for ${esc(o.title)}"><span class="marg-tip" aria-hidden="true">▸</span><span class="marg-label">${label}</span><span class="marg-mini" aria-hidden="true">⁕</span></button>`:'<span></span>'}
- <span class="id piano-year">${year}</span><a class="arrow" href="${url}" aria-label="Open score: ${esc(o.title)}">→</a></div>
+ <span class="id piano-year" ${knownYear?'':'title="Unknown date · random digits"'}>${year}</span><a class="arrow" href="${url}" aria-label="Open score: ${esc(o.title)}">→</a></div>
  ${detail?`<div class="piano-marginalia" id="detail-${esc(o.id)}" ${open?'':'hidden'}>${o.marginalia?`<p>${esc(o.marginalia)}</p>`:`<a href="${esc(o.arrangement)}" target="_blank" rel="noopener">Interstellar · Piano arrangement on YouTube ↗</a>`}</div>`:''}</div>`;
 }
 $('page').addEventListener('click',e=>{
+ const info=e.target.closest('.piano-art,.piano-info-close');
+ if(info){const popup=$('piano-explanation'),trigger=document.querySelector('.piano-art');if(popup&&trigger){popup.hidden=info.classList.contains('piano-info-close')||!popup.hidden;trigger.setAttribute('aria-expanded',String(!popup.hidden));if(popup.hidden)trigger.focus()}return}
  const button=e.target.closest('.marginalia-toggle');if(!button)return;
  const detail=$(button.getAttribute('aria-controls'));if(!detail)return;
  detail.hidden=!detail.hidden;button.setAttribute('aria-expanded',String(!detail.hidden));
@@ -94,7 +105,7 @@ function collection([key,group,title,hint],filter){
  if(group==='writing'){
   for(const name of ['physics','philosophy','random'])choices.push([name,name==="random"?gibberish:name,o=>writingGroup(o)===name]);
  }else if(group==='piano'){
-  for(const [id,label] of [['repertoire','Repertoire'],['sight-reading','Sight reading'],['easy-pieces','Easy pieces']])choices.push([id,label,o=>o.category===id]);
+  for(const [id,label] of [['repertoire','Repertoire'],['easy-pieces','Easy pieces'],['sight-reading','Sight reading']])choices.push([id,label,o=>o.category===id]);
  }else if(!['projects','noticing'].includes(key)) for(const cat of new Set(items.map(o=>o.category).filter(Boolean))){
   choices.push([cat,cat.replaceAll('-',' '),o=>o.category===cat]);
  }
@@ -102,7 +113,7 @@ function collection([key,group,title,hint],filter){
  const current=choices.find(c=>c[0]===filter)||choices[0];
  const shown=items.filter(current[2]);
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
- ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><span class="piano-art" role="img" aria-label="Musical symbols and a 3:2 Lissajous figure, representing a perfect fifth" title="3:2 · Perfect fifth"></span></div>` : `<div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>`}
+ ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="false" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" hidden><button type="button" class="piano-info-close" aria-label="Close explanation">×</button><span class="id">${esc(MusicFigures.descriptions[MusicFigures.selected][1])}</span><h2>${esc(MusicFigures.descriptions[MusicFigures.selected][0])}</h2><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></aside></div>` : `<div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>`}
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
  <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
@@ -110,7 +121,14 @@ function curriculum(){
  $('page').innerHTML=`<article class="writing"><a class="back" href="#browse">← ARCHIVE</a>
  <h1>Curriculum vitae</h1>
  <p class="id"><time datetime="2026">2026</time></p>
- <a class="more" target="_blank" rel="noopener" href="entries/cv/CV.pdf?v=6">OPEN CV (PDF) <span>↗</span></a></article>`;
+ <a class="more" target="_blank" rel="noopener" href="entries/cv/CV.pdf?v=6">OPEN CV (PDF) <span>↗</span></a>
+ <section class="cv-particle-story" aria-label="On the meaning of curriculum vitae">
+ <canvas class="cv-particles" aria-hidden="true"></canvas>
+ <p class="cv-intro">From the Latin <em>curriculum</em>, meaning a course or a race, derived from <em>currere</em>, to run; and <em>vitae</em>, of life.</p>
+ <div class="cv-ribbon-space" aria-hidden="true"></div>
+ <p class="cv-thought">Literally, the course of a life. A curious thing to try to fit onto a piece of paper, considering the rather improbable sequence of events that brings any one of us to where we are, and the countless directions in which we might still go.</p>
+ <p class="cv-finite">This is, nevertheless, a finite account of it.</p>
+ </section></article>`;
 }
 function objectPage([key,group,title],o,filter){
  const links=[...(o.links||[])];
@@ -123,7 +141,7 @@ function objectPage([key,group,title],o,filter){
   <h1>${esc(o.title)}</h1>
   ${o.short?'<p class="abstract">'+esc(o.short)+'</p>':''}
   ${o.id==='X-002'?'<iframe class="cloud-film" src="https://www.youtube-nocookie.com/embed/sJOWalW9jpY" title="Cloud chamber experiment" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':''}
-  ${links.length?'<div class="documents">'+links.map(l=>`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`).join('')+'</div>':''}
+  ${links.length?'<div class="documents">'+links.map(l=>l.url?`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`:`<span class="more pending-link" aria-disabled="true">${esc(l.label)} <span>COMING SOON</span></span>`).join('')+'</div>':''}
   ${text?'<p class="prose">'+esc(text)+'</p>':''}
  </article>`;
 }
@@ -169,11 +187,22 @@ function clock(){
  $('elapsed').textContent=$('duration').textContent=time;
 }
 const characters='abcdefghijklmnopqrstuvwxyz     ';
-let output=read('subjectMOutput')||'';
+let savedM={};
+try{savedM=JSON.parse(read('subjectMState')||'{}')||{}}catch{}
+let output=typeof savedM.output==='string'?savedM.output.slice(-500):read('subjectMOutput')||'';
 function type(){output=(output+characters[Math.floor(Math.random()*characters.length)]).slice(-500)}
 while(output.length<160)type();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let strokes=0, targetWord='',lastMatch='—',since=0;
+let strokes=Number.isSafeInteger(savedM.strokes)&&savedM.strokes>=0?savedM.strokes:0;
+let targetWord=/^[a-z]{1,16}$/.test(savedM.targetWord||'')?savedM.targetWord:'';
+let lastMatch=typeof savedM.lastMatch==='string'?savedM.lastMatch:'—';
+let since=Number.isSafeInteger(savedM.since)?Math.max(0,Math.min(strokes,savedM.since)):0;
+let lastResult=typeof savedM.result==='string'?savedM.result:'';
+if(typeof savedM.input==='string'&&/^[a-z]{1,16}$/i.test(savedM.input))$('word').value=savedM.input;
+if(targetWord){$('word').value=targetWord;lastResult='Listening for “'+targetWord+'”. You can close this file and keep browsing.'}
+$('result').textContent=lastResult;
+function persistM(){save('subjectMState',JSON.stringify({output,strokes,targetWord,lastMatch,since,result:lastResult,input:$('word').value}));save('subjectMOutput',output)}
+
 const words=new Set('awe sky ray sun ink sea art air eye see you the and owl one cat dot moon star time dust love anna'.split(' '));
 function refreshPaper(){
 
@@ -194,15 +223,15 @@ $('watch').onsubmit=e=>{
  e.preventDefault();
  targetWord=$('word').value.trim().toLowerCase();
  since=strokes;
- $('result').textContent='Listening for “'+targetWord+'”. You can close this file and keep browsing.';
+ lastResult='Listening for “'+targetWord+'”. You can close this file and keep browsing.';$('result').textContent=lastResult;persistM();
  $('word').blur();
 };
 function typeKey(){
  type();strokes++;
  if(targetWord&&strokes-since>=targetWord.length&&output.endsWith(targetWord)){
   meteor(targetWord);
-  $('result').textContent='M typed “'+targetWord+'” after '+(strokes-since)+' keystrokes.';
-  targetWord='';
+  lastResult='M typed “'+targetWord+'” after '+(strokes-since)+' keystrokes.';$('result').textContent=lastResult;
+  targetWord='';persistM();
  }else if(output.endsWith(' ')){
   const word=output.slice(0,-1).split(' ').pop();
   if(words.has(word))meteor(word);
@@ -220,8 +249,9 @@ function tick(){
  setTimeout(tick,70+Math.random()*260);
 }
 clock();refreshPaper();tick();
-setInterval(()=>{if(!document.hidden){clock();save('subjectMOutput',output)}},1000);
-window.addEventListener('pagehide',()=>save('subjectMOutput',output));
+setInterval(()=>{if(!document.hidden){clock();persistM()}},1000);
+window.addEventListener('pagehide',persistM);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persistM()});
 function gravity(){
  const sky=$('sky');
  let frame=0,last=0,seconds=0,cursor=null;
