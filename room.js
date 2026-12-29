@@ -147,6 +147,7 @@ function objectPage([key,group,title],o,filter){
   ${o.id==='X-002'?'<iframe class="cloud-film" src="https://www.youtube-nocookie.com/embed/sJOWalW9jpY" title="Cloud chamber experiment" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':''}
   ${links.length?'<div class="documents">'+links.map(l=>l.url?`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`:`<span class="more pending-link" aria-disabled="true">${esc(l.label)} <span>COMING SOON</span></span>`).join('')+'</div>':''}
   ${text?'<p class="prose">'+esc(text)+'</p>':''}
+ ${o.id==='W-003'?`<p class="prose" style="font-style:italic">Have a look at <a style="text-decoration:underline" href="https://joanalnu.pages.dev/" target="_blank" rel="noopener">Joan’s</a> website, too. He’s written two really cool pieces on <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/is-gravity-gaussian/" target="_blank" rel="noopener">whether gravity is indeed Gaussian</a> and <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/what-happens-to-gravity-beyond-3-dimensions/" target="_blank" rel="noopener">what happens to gravity beyond three dimensions</a>.</p>`:''}
  </article>`;
 }
 let previousSection=null;
