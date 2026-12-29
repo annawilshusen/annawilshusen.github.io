@@ -84,7 +84,7 @@ let pianoInfoOpen=false;
 function pianoRow(o){
  const detail=o.marginalia||o.arrangement,open=openMarginalia.has(o.id),label=o.arrangement?'Source':'Marginalia';
  const url=esc(link(o));
- const knownYear=String(o.period||'').match(/(?:19|20)\d{2}/)?.[0],year=knownYear||randomYear(o.id);
+ const knownYear=String(o.period||'').match(/(?:18|19|20)\d{2}/)?.[0],year=knownYear||randomYear(o.id);
  return `<div class="piece"><div class="piano-entry">
  <span class="id">${esc(o.id)}</span><a class="piano-name" href="${url}"><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.composer||unknownPianoAuthor)}</span></a>
  ${detail?`<button class="marginalia-toggle" type="button" aria-expanded="${open}" aria-controls="detail-${esc(o.id)}" aria-label="${label} for ${esc(o.title)}"><span class="marg-tip" aria-hidden="true">▸</span><span class="marg-label">${label}</span><span class="marg-mini" aria-hidden="true">⁕</span></button>`:'<span></span>'}
@@ -323,3 +323,4 @@ function gravity(){
  refresh();
 }
 gravity();
+

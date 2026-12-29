@@ -1,16 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 · AWG Archive</title>
 <style>
-*{box-sizing:border-box}:root{color-scheme:dark;--bg:#352b29;--fg:#f0e5df;--hi:#e1beb3;--dim:#c7b5af;--line:#665a56}
-:root.light{color-scheme:light;--bg:#f4eae0;--fg:#33251f;--hi:#784434;--dim:#625148;--line:#baaa9c}
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#352b29;--fg:#f0e5df;--hi:#e1beb3;--dim:#c7b5af;--line:color-mix(in srgb,var(--fg) 21%,var(--bg));--tint:color-mix(in srgb,var(--hi) 6%,var(--bg))}
+:root.light{color-scheme:light;--bg:#f4eae0;--fg:#33251f;--hi:#784434;--dim:#625148;--line:#baaa9c;--tint:#ede0d4}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.5 Arial,sans-serif;display:flex;flex-direction:column}
 a,button{color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font:inherit}button:hover,a:hover{color:var(--hi)}:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 header{position:sticky;top:0;z-index:2;background:var(--bg);font:11px/1.5 "Courier New",monospace;letter-spacing:.025em}
-.top{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px clamp(14px,3vw,34px);gap:12px;min-height:50px}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 clamp(16px,3vw,54px);gap:12px;min-height:54px}
 .brand{font-weight:bold;white-space:nowrap;letter-spacing:.04em}
 .status{color:var(--dim);text-align:right;white-space:nowrap}
-.band{border-block:1px solid var(--line)}
-.strip{display:flex;align-items:center;gap:10px;width:100%;padding:3px clamp(14px,3vw,34px);color:var(--dim);font-size:10px;overflow:hidden;white-space:nowrap}
-.tape{min-width:0;flex:1;display:flex;justify-content:flex-end;align-items:center;overflow:hidden;white-space:pre;color:var(--hi);max-width:950px}
+.band{border-block:1px solid var(--line);background:var(--tint)}
+.strip{display:flex;align-items:center;gap:7px;width:100%;height:22px;padding:0 clamp(16px,3vw,54px);color:var(--dim);font-size:10px;line-height:1;overflow:hidden;white-space:nowrap}
+.tape{min-width:0;flex:1;display:flex;justify-content:flex-end;align-items:center;overflow:hidden;white-space:pre;color:var(--hi);max-width:none;mask-image:linear-gradient(to right,transparent,#000 3%)}
 .tape span{flex:none}.caret{display:inline-block;width:5px;height:10px;background:var(--hi);animation:blink 1s steps(1) infinite;flex:none;margin-left:3px}
 @keyframes blink{50%{opacity:0}}
 #stars{position:fixed;inset:0;pointer-events:none}
@@ -30,7 +30,7 @@ h1{font:400 clamp(45px,9vw,95px)/.93 Baskerville,Georgia,serif;letter-spacing:-.
 @keyframes open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 footer{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:min(90%,675px);margin:0 auto;border-top:1px solid var(--line);padding:17px 0 26px;color:var(--dim);font:10px/1.4 "Courier New",monospace}
 .infinity{font:28px Georgia,serif;color:var(--hi);justify-self:end}.footer-signal{display:flex;justify-content:center;align-items:center;white-space:nowrap;grid-column:2}.footer-signal .caret{height:10px;width:5px;margin-left:4px}
-@media(max-width:500px){.top{padding:13px 15px}.strip{padding:3px 15px;gap:6px}.elapsed-label{display:none}main{min-height:65vh;padding:34px 0}h1{font-size:clamp(43px,11vw,57px)}.note{font-size:19px}footer{grid-template-columns:1fr 1fr;row-gap:8px}.footer-signal{grid-column:1/-1;grid-row:2}.infinity{grid-column:2;grid-row:1}}
+@media(max-width:500px){.top{padding-inline:5vw;min-height:48px}.strip{padding:0 5vw;gap:6px;height:23px}.elapsed-label{display:none}main{min-height:65vh;padding:34px 0}h1{font-size:clamp(43px,11vw,57px)}.note{font-size:19px}footer{grid-template-columns:1fr 1fr;row-gap:8px}.footer-signal{grid-column:1/-1;grid-row:2}.infinity{grid-column:2;grid-row:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body><div id="stars" aria-hidden="true"></div>
@@ -75,3 +75,4 @@ clock();setInterval(()=>{if(!document.hidden){clock();persist()}},1000);window.a
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();else draw()});draw();tick();
 })();
 </script></body></html>
+

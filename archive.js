@@ -164,6 +164,46 @@ const archive = [
     "period": "Album release · 2011",
     "link": "files/scores/SubwooferLullaby.pdf"
 },
+{
+    "id": "P-010",
+    "section": "piano",
+    "category": "easy-pieces",
+    "title": "Je te laisserai des mots",
+    "short": "Patrick Watson",
+    "composer": "Patrick Watson",
+    "period": "Single release · 2010",
+    "link": "files/scores/JeTeLaisseraiDesMots.pdf"
+},
+{
+    "id": "P-011",
+    "section": "piano",
+    "category": "easy-pieces",
+    "title": "Sleeping Lotus",
+    "short": "Joep Beving",
+    "composer": "Joep Beving",
+    "period": "Album release · 2015",
+    "link": "files/scores/SleepingLotus.pdf"
+},
+{
+    "id": "P-012",
+    "section": "piano",
+    "category": "sight-reading",
+    "title": "Gnossienne No. 1",
+    "short": "Erik Satie",
+    "composer": "Erik Satie",
+    "period": "Composed · 1890",
+    "link": "files/scores/1stGnossiene.pdf"
+},
+{
+    "id": "P-013",
+    "section": "piano",
+    "category": "easy-pieces",
+    "title": "City of Stars",
+    "short": "Justin Hurwitz",
+    "composer": "Justin Hurwitz",
+    "period": "Soundtrack · 2016",
+    "link": "files/scores/CityOfStars.pdf"
+},
     {
         id: "O-001",
         section: "noticing",
@@ -225,3 +265,4 @@ const archive = [
         linkLabel: "WATCH VIDEO"
     }
 ];
+
