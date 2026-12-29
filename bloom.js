@@ -1,7 +1,7 @@
 (()=>{
 const TAU=2*Math.PI,phi=(1+Math.sqrt(5))/2,golden=TAU/(phi*phi);
 function build(kind){
- const pts=[];const add=(x,y,t,weight=.8)=>{if(x>.025&&x<.975&&y>.025&&y<.735)pts.push({x,y,at:t,weight,phase:pts.length*2.399963})};
+ const pts=[];let starId=0;const add=(x,y,t,weight=.8,extra={})=>{if(x>.025&&x<.975&&y>.025&&y<.735)pts.push({x,y,at:t,weight,phase:pts.length*2.399963,...extra})};
  function trace(f,delay=0,dur=.85,step=.006,weight=.8){
   let prev;
   for(let i=0;i<=2000;i++){
@@ -19,7 +19,10 @@ function build(kind){
   trace(u=>{const t=TAU*u,a=.04+.96*(1-Math.cos(t))/2,b=width*Math.sin(t)*(.68+.32*Math.sin(t/2));return [x+r*scale*(a*Math.cos(angle)-b*Math.sin(angle)),y+r*scale*(a*Math.sin(angle)+b*Math.cos(angle))]},delay,.55,.0058,w);
  }
  function star(x,y,r,t,w=.85){
-  trace(u=>[x+(u*2-1)*r,y],t,.26,.004,w);trace(u=>[x,y+(u*2-1)*r],t,.26,.004,w);
+  // Five separate points, not little strokes. All five shimmer as one star.
+  const spark=++starId,phase=spark*2.399963;
+  add(x,y,t,w,{spark,core:true,sparkPhase:phase});
+  for(let i=0;i<4;i++){const a=i*TAU/4;add(x+r*Math.cos(a),y+r*Math.sin(a),t+.09,w*.84,{spark,core:false,sparkPhase:phase})}
  }
  function rosette(x,y,r,n,angle,delay,inner=.74){
   for(let j=0;j<n;j++){
@@ -53,7 +56,7 @@ function build(kind){
 }
 (()=>{
  const canvas=$('bloom'),ctx=canvas.getContext('2d');
- let points=[],anchor=null,cover=null,start=0,lastBrush=null,lastShip=null,frame=0,w=0,h=0,box=null,cleaned=false;
+ let points=[],anchor=null,cover=null,start=0,lastBrush=null,lastShip=null,frame=0,w=0,h=0,box=null,cleaned=false,lastPaint=-Infinity;
  const clamp=x=>Math.max(0,Math.min(1,x));
  const smooth=x=>x*x*(3-2*x);
  function resize(){
@@ -73,7 +76,7 @@ function build(kind){
  function bloom(){
   clear();cover=document.querySelector('.identity');if(!cover||!ctx)return;
   anchor=document.createElement('span');anchor.className='bouquet-space';anchor.setAttribute('aria-hidden','true');cover.prepend(anchor);
-  canvas.hidden=false;resize();start=performance.now();cleaned=false;
+  canvas.hidden=false;resize();start=performance.now();cleaned=false;lastPaint=-Infinity;
   points=build(0).map((p,i)=>{
    // Both page edges feed the drawing, with a lightly staggered departure.
    const side=p.x<.49?-1:1;
@@ -82,7 +85,7 @@ function build(kind){
   });
   wake();
  }
- function wake(){if(points.length&&!frame)frame=requestAnimationFrame(draw)}
+ function wake(){if(points.length&&!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
  function position(p,t){
   const dest=place(p),u=clamp((t-p.depart)/p.travel),e=smooth(u);
   const sx=p.side<0?-12:w+12,sy=p.sourceY*h;
@@ -92,6 +95,9 @@ function build(kind){
  }
  function draw(now){
   frame=0;if(!cover?.isConnected||!anchor?.isConnected){clear();return}
+  // The bouquet stays fixed; only light changes. A modest frame rate is enough for the subtle effect.
+  if(!reduced.matches&&now-lastPaint<32){wake();return}
+  lastPaint=now;
   updateBox();if(!box?.width)return;
   const t=reduced.matches?5:(now-start)/1000;
   ctx.clearRect(0,0,w,canvas.height);ctx.fillStyle=getComputedStyle(root).getPropertyValue('--hi').trim()||'#e1beb3';
@@ -99,7 +105,22 @@ function build(kind){
   for(const p of points){
    const q=position(p,t);if(!q.done)active=true;
    let {x,y,alpha}=q,r=base*(.66+.34*Math.min(1.7,p.weight));
-   alpha*=.45+.47*Math.min(1,p.weight);
+   // All dots share the site's accent colour. Contrast creates a quiet, varied glow.
+   const shimmer=.5+.5*Math.sin(p.phase*2.713+p.x*29+p.y*17);
+   const accent=.5+.5*Math.cos(p.phase*1.193);
+   const light=.58+.44*Math.pow(shimmer,.72)+(accent>.94?.13:0);
+   alpha*=Math.min(1,(.45+.47*Math.min(1,p.weight))*light);
+   r*=.88+.12*shimmer;
+   const clock=reduced.matches?0:now/1000;
+   if(p.spark){
+    const pulse=.5+.5*Math.sin(clock*(.71+.035*(p.spark%5))+p.sparkPhase);
+    alpha*=.12+.88*Math.pow(pulse,1.45);r*=p.core?1.14:.67;
+   }else if(!reduced.matches&&Math.sin(p.phase*1.793)>.80){
+    // Isolated highlights and little fades, with slow, non-synchronised peaks.
+    const pulse=Math.sin(clock*(.48+.38*shimmer)+p.phase);
+    alpha*=1+.34*Math.pow(Math.max(0,pulse),10)-.46*Math.pow(Math.max(0,-pulse),12);
+   }
+   alpha=clamp(alpha);
    if(p.hit){
     const age=(now-p.hit.time)/1000,dur=p.hit.duration;
     if(age>=dur)continue;
@@ -115,7 +136,7 @@ function build(kind){
    for(const p of points)if(!p.hit)disperse(p,now,p.phase,24+16*Math.sin(p.phase*.3));
    active=true;
   }
-  if(active)wake();
+  if(active||(!reduced.matches&&alive>0))wake();
  }
  function disperse(p,now,a,speed){
   p.hit={time:now,duration:reduced.matches?0:.58+.42*(.5+.5*Math.cos(p.phase)),vx:speed*Math.cos(a),vy:speed*Math.sin(a)};

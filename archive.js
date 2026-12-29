@@ -92,7 +92,7 @@ const archive = [
 {
     "id": "P-003",
     "section": "piano",
-    "category": "repertoire",
+    "category": "easy-pieces",
     "title": "Ala",
     "short": "Joep Beving",
     "composer": "Joep Beving",
@@ -102,7 +102,7 @@ const archive = [
 {
     "id": "P-004",
     "section": "piano",
-    "category": "repertoire",
+    "category": "sight-reading",
     "title": "Ab Ovo",
     "short": "Joep Beving",
     "composer": "Joep Beving",
@@ -113,7 +113,7 @@ const archive = [
 {
     "id": "P-005",
     "section": "piano",
-    "category": "repertoire",
+    "category": "sight-reading",
     "title": "Ballads at Sunset",
     "short": "Alej",
     "composer": "Alej",
@@ -123,7 +123,7 @@ const archive = [
 {
     "id": "P-006",
     "section": "piano",
-    "category": "repertoire",
+    "category": "sight-reading",
     "title": "Christmas Rock",
     "short": "",
     "composer": "",
@@ -133,8 +133,8 @@ const archive = [
 {
     "id": "P-007",
     "section": "piano",
-    "category": "repertoire",
-    "title": "Interstellar — Fragment",
+    "category": "sight-reading",
+    "title": "Interstellar · Fragment",
     "short": "Hans Zimmer",
     "composer": "Hans Zimmer",
     "period": "Film score · 2014",
@@ -144,7 +144,7 @@ const archive = [
 {
     "id": "P-008",
     "section": "piano",
-    "category": "repertoire",
+    "category": "easy-pieces",
     "title": "La Valse d’Amélie",
     "short": "Yann Tiersen",
     "composer": "Yann Tiersen",
@@ -155,7 +155,7 @@ const archive = [
 {
     "id": "P-009",
     "section": "piano",
-    "category": "repertoire",
+    "category": "sight-reading",
     "title": "Subwoofer Lullaby",
     "short": "C418",
     "composer": "C418",

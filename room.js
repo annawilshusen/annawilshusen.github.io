@@ -70,16 +70,31 @@ function dateLabel(o){
 function dateSlot(o){
  return '<span class="id year" data-date="'+esc(o.section+'/'+o.id)+'">'+dateLabel(o)+'</span>';
 }
+const unknownPianoAuthor=Array.from({length:10},()=>alphabet[Math.floor(Math.random()*26)]).join('');
+const openMarginalia=new Set();
 function pianoRow(o){
- const detail=o.marginalia||o.arrangement;
- return `<div class="piece"><a class="entry" href="${esc(link(o))}"><span class="id">${esc(o.id)}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.composer||o.short||'')}</span></span><span class="id year">${esc(o.period||o.year||o.uploaded||'')}</span>${arrow}</a>
- ${detail?`<details><summary>${o.arrangement?'Arrangement source':'Marginalia'}</summary>${o.marginalia?`<p>${esc(o.marginalia)}</p>`:`<a href="${esc(o.arrangement)}" target="_blank" rel="noopener">Interstellar · Piano arrangement on YouTube ↗</a>`}</details>`:''}</div>`;
+ const detail=o.marginalia||o.arrangement,open=openMarginalia.has(o.id),label=o.arrangement?'Source':'Marginalia';
+ const url=esc(link(o));
+ const year=String(o.period||'').match(/(?:19|20)\d{2}/)?.[0]||'';
+ return `<div class="piece"><div class="piano-entry">
+ <span class="id">${esc(o.id)}</span><a class="piano-name" href="${url}"><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.composer||unknownPianoAuthor)}</span></a>
+ ${detail?`<button class="marginalia-toggle" type="button" aria-expanded="${open}" aria-controls="detail-${esc(o.id)}" aria-label="${label} for ${esc(o.title)}"><span class="marg-tip" aria-hidden="true">▸</span><span class="marg-label">${label}</span><span class="marg-mini" aria-hidden="true">⁕</span></button>`:'<span></span>'}
+ <span class="id piano-year">${year}</span><a class="arrow" href="${url}" aria-label="Open score: ${esc(o.title)}">→</a></div>
+ ${detail?`<div class="piano-marginalia" id="detail-${esc(o.id)}" ${open?'':'hidden'}>${o.marginalia?`<p>${esc(o.marginalia)}</p>`:`<a href="${esc(o.arrangement)}" target="_blank" rel="noopener">Interstellar · Piano arrangement on YouTube ↗</a>`}</div>`:''}</div>`;
 }
+$('page').addEventListener('click',e=>{
+ const button=e.target.closest('.marginalia-toggle');if(!button)return;
+ const detail=$(button.getAttribute('aria-controls'));if(!detail)return;
+ detail.hidden=!detail.hidden;button.setAttribute('aria-expanded',String(!detail.hidden));
+ const id=detail.id.slice(7);if(detail.hidden)openMarginalia.delete(id);else openMarginalia.add(id);
+});
 function collection([key,group,title,hint],filter){
  const items=records(group);
  const choices=[['all','All',()=>true]];
  if(group==='writing'){
   for(const name of ['physics','philosophy','random'])choices.push([name,name==="random"?gibberish:name,o=>writingGroup(o)===name]);
+ }else if(group==='piano'){
+  for(const [id,label] of [['repertoire','Repertoire'],['sight-reading','Sight reading'],['easy-pieces','Easy pieces']])choices.push([id,label,o=>o.category===id]);
  }else if(!['projects','noticing'].includes(key)) for(const cat of new Set(items.map(o=>o.category).filter(Boolean))){
   choices.push([cat,cat.replaceAll('-',' '),o=>o.category===cat]);
  }
@@ -87,7 +102,7 @@ function collection([key,group,title,hint],filter){
  const current=choices.find(c=>c[0]===filter)||choices[0];
  const shown=items.filter(current[2]);
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
- <div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>
+ ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><span class="piano-art" role="img" aria-label="Musical symbols and a 3:2 Lissajous figure, representing a perfect fifth" title="3:2 · Perfect fifth"></span></div>` : `<div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>`}
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
  <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
