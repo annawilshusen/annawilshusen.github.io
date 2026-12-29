@@ -1,3 +1,4 @@
+const mathAreas=["Geometry", "Algebra & Number Theory", "Analysis & Calculus", "Probability & Statistics", "Logic & Discrete Mathematics"];
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const read=key=>{try{return localStorage.getItem(key)}catch{return null}};
@@ -19,7 +20,7 @@ function scoreUrl(o){
  const file=[o.link,...(o.links||[]).map(l=>l.url)].find(u=>u&&/^(entries|files)\/.*\.pdf$/i.test(u));
  return file?'score.html?'+new URLSearchParams({file,title:o.title}):'';
 }
-const link=o=>o.id==='X-001'?o.link:scoreUrl(o)||'#'+sections.find(s=>s[1]===o.section)[0]+'/'+o.id;
+const link=o=>false&&o.id==='X-001'&&!o.richHTML&&!(o.links||[]).length?o.link:scoreUrl(o)||'#'+(o.section==='library'?'library':sections.find(s=>s[1]===o.section)[0])+'/'+o.id;
 const arrow='<span class="arrow" aria-hidden="true">→</span>';
 function theme(light){
  root.classList.toggle('light',light);
@@ -108,7 +109,7 @@ function collection([key,group,title,hint],filter){
  const choices=[['all','All',()=>true]];
  if(group==='writing'){
   for(const name of ['physics','philosophy','random'])choices.push([name,name==="random"?gibberish:name,o=>writingGroup(o)===name]);
- }else if(group==='piano'){
+ }else if(group==='maths'){for(const area of mathAreas)choices.push([area,area,o=>o.category===area]);}else if(group==='piano'){
   for(const [id,label] of [['repertoire','Repertoire'],['easy-pieces','Easy pieces'],['sight-reading','Sight reading']])choices.push([id,label,o=>o.category===id]);
  }else if(!['projects','noticing'].includes(key)) for(const cat of new Set(items.map(o=>o.category).filter(Boolean))){
   choices.push([cat,cat.replaceAll('-',' '),o=>o.category===cat]);
@@ -119,7 +120,7 @@ function collection([key,group,title,hint],filter){
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
  ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="${pianoInfoOpen}" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" ${pianoInfoOpen?'':'hidden'}><canvas class="piano-label-dots" aria-hidden="true"></canvas><div class="piano-label-copy"><strong>${esc(MusicFigures.descriptions[MusicFigures.selected][1])} · ${esc(MusicFigures.descriptions[MusicFigures.selected][0].toUpperCase())}</strong><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></div></aside></div>` : `<div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>`}
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
- <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
+ <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${group==='maths'?'<span class="id">'+esc(o.kind||'Paper')+' ·</span>':dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
 function curriculum(){
  $('page').innerHTML=`<article class="writing"><a class="back" href="#browse">← ARCHIVE</a>
@@ -139,13 +140,14 @@ function objectPage([key,group,title],o,filter){
  if(o.link)links.unshift({url:o.link,label:o.linkLabel||'Open document'});
  const score=scoreUrl(o);
  if(score){location.replace(score);return}
- const text=o.webText||(group==='writing'?'':o.description||o.comments);
+ const text=o.richHTML?null:o.webText||(group==='writing'?'':o.description||o.comments);
  $('page').innerHTML=`<article class="writing">
   <div class="rail"><a class="back" href="#${key}${filter?'?filter='+encodeURIComponent(filter):''}">← ${title.toUpperCase()}</a><span>${esc(o.id)}</span>${dateSlot(o)}</div>
   <h1>${esc(o.title)}</h1>
   ${o.short?'<p class="abstract">'+esc(o.short)+'</p>':''}
   ${o.id==='X-002'?'<iframe class="cloud-film" src="https://www.youtube-nocookie.com/embed/sJOWalW9jpY" title="Cloud chamber experiment" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':''}
   ${links.length?'<div class="documents">'+links.map(l=>l.url?`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`:`<span class="more pending-link" aria-disabled="true">${esc(l.label)} <span>COMING SOON</span></span>`).join('')+'</div>':''}
+  ${o.richHTML?'<div class="awg-body">'+window.awgRender(o.richHTML)+'</div>':''}
   ${text?'<p class="prose">'+esc(text)+'</p>':''}
  ${o.id==='W-003'?`<p class="prose" style="font-style:italic">Have a look at <a style="text-decoration:underline" href="https://joanalnu.pages.dev/" target="_blank" rel="noopener">Joan’s</a> website, too. He’s written two really cool pieces on <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/is-gravity-gaussian/" target="_blank" rel="noopener">whether gravity is indeed Gaussian</a> and <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/what-happens-to-gravity-beyond-3-dimensions/" target="_blank" rel="noopener">what happens to gravity beyond three dimensions</a>.</p>`:''}
  </article>`;
@@ -154,7 +156,7 @@ let previousSection=null;
 function route(){
  const sameHome=!!document.querySelector("#page .home");
  const [path,query]=location.hash.slice(1).split('?');
- const [key,id]=path.split('/');
+ const [key,originalId]=path.split('/');const id=({'O-FC1DBF':'O-002','P-44F87E':'P-014'})[originalId]||originalId;
  if(key!==previousSection){
   for(const id of Object.keys(randomYears))delete randomYears[id];
   if(key==='piano'){unknownPianoAuthor=randomLetters();pianoInfoOpen=false;}
@@ -164,7 +166,7 @@ function route(){
  // The CV has no catalogue entries to refresh. Keep its existing animation intact.
  if(key==='cv'&&document.querySelector('#page .cv-particle-story'))return;
  const filter=new URLSearchParams(query).get('filter');
- const section=sections.find(s=>s[0]===key);
+ const section=key==='library'?['library','library','Library','Books and notes.']:sections.find(s=>s[0]===key);
  const item=section&&records(section[1]).find(o=>o.id===id);
  $('nav').innerHTML=sections.map(([slug,,label])=>'<a href="#'+slug+'" '+(slug===key?'aria-current="page"':'')+'>'+(slug==='noticing'?'NOTICING':label.toUpperCase())+'</a>').join('');
  document.title=(item?item.title:section?section[2]:'Archive')+' · Anna Wilshusen Gaska';

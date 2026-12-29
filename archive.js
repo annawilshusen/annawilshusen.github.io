@@ -13,8 +13,14 @@ const archive = [
       "COSMIC RAYS",
       "PARTICLE PHYSICS"
     ],
-    "link": "files/neutrinos-as-cosmic-rays.pdf",
-    "linkLabel": "OPEN DOCUMENT"
+    "toc": true,
+    "richHTML": "<p>Hello?</p><p></p><p></p>",
+    "links": [
+      {
+        "label": "OPEN DOCUMENT",
+        "url": "files/neutrinos-as-cosmic-rays.pdf"
+      }
+    ]
   },
   {
     "id": "W-002",
@@ -300,7 +306,7 @@ const archive = [
     "linkLabel": "WATCH VIDEO"
   },
   {
-    "id": "P-44F87E",
+    "id": "P-014",
     "section": "piano",
     "category": "sight-reading",
     "title": "Zoetrope",
@@ -310,7 +316,7 @@ const archive = [
     "link": "files/scores/P-44F87E-cf74d523.pdf"
   },
   {
-    "id": "O-FC1DBF",
+    "id": "O-002",
     "section": "noticing",
     "title": "provant",
     "short": "ei",
@@ -318,5 +324,14 @@ const archive = [
     "link": "https://playgameoflife.com",
     "linkLabel": "iugyfhgdhjklkhjghf",
     "webText": "funciona?"
+  },
+  {
+    "id": "M-001",
+    "title": "Frog homothety",
+    "section": "maths",
+    "category": "Geometry",
+    "kind": "Game",
+    "short": "Can you reach the pond in the fewest half-jumps?",
+    "interactive": "frog"
   }
 ];
