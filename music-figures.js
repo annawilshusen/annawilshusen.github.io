@@ -3,7 +3,7 @@ window.MusicFigures=(()=>{
  const T=2*Math.PI;
  const descriptions=[
   ['Musical notation','Notes and clefs','The treble and bass clefs place notes on different registers; beamed notes show rhythmic grouping.'],
-  ['The major third','5 : 4','A Lissajous curve made by two perpendicular oscillations with frequencies in the ratio 5:4, as in a just-intonation major third.'],
+  ['Major third','5 : 4','A 5:4 Lissajous curve lifted onto a cylinder.'],
   ['Circle of fifths','12 pitch classes','Starting at any note and moving by seven semitones successively visits all twelve pitch classes before returning to the start. The connecting star traces that modular cycle.'],
   ['Harmonic series','1 : 2 : 3 : 4','A vibrating string supports standing waves. Its first four modes have one, two, three and four half-wavelengths along the string, with corresponding integer frequency ratios.'],
   ['Chladni figure','Nodal lines','On a vibrating plate, particles accumulate along the lines where the displacement is zero. This idealised square-plate pattern traces the nodes of a combination of modes.'],
@@ -23,7 +23,16 @@ window.MusicFigures=(()=>{
    if(name==='bass')for(const [a,b,r] of [[-21,-16,7],[28,-24,3.8],[28,-8,3.8]]){add(x+a*s,y+b*s,1,1);for(let n=0;n<8;n++)add(x+(a+r*Math.cos(n*T/8))*s,y+(b+r*Math.sin(n*T/8))*s)}
   }
   if(kind===0){glyph('clef',-42,-8,.43);glyph('pair',0,17,.42);glyph('bass',41,-5,.43)}
-  if(kind===1)trace(t=>[49*Math.sin(T*5*t),31*Math.sin(T*4*t+Math.PI/7)],1800,1.8);
+  if(kind===1){
+   // Spatial harmonic curve: x oscillates five times while the radial pair
+   // completes four cycles around the cylinder. Orthographic projection is 5:4.
+   let old=null;
+   for(let i=0;i<2400;i++){
+    const t=i/2400*T,x=47*Math.sin(5*t),y=32*Math.sin(4*t+Math.PI/7),z=32*Math.cos(4*t+Math.PI/7);
+    if(old&&Math.hypot(x-old.x,y-old.y,z-old.z)<2.35)continue;
+    old={x,y,z};pts.push({x,y,z,w:1,r:.75});
+   }
+  }
   if(kind===2){
    const v=n=>[35*Math.cos(T*n/12-Math.PI/2),35*Math.sin(T*n/12-Math.PI/2)];
    trace(t=>[35*Math.cos(T*t),35*Math.sin(T*t)],500,2,.48);
@@ -43,5 +52,5 @@ window.MusicFigures=(()=>{
   if(kind===5){const pt=t=>{const a=T*t*2.7-Math.PI/2,r=6*Math.pow(2,2.7*t);return [r*Math.cos(a),r*Math.sin(a)]};trace(pt,1200,1.65,.90);for(let n=0;n<=32;n++){const [x,y]=pt(n/(2.7*12));add(x,y,1,1.25)}}
   return pts;
  }
- return {descriptions,build,selected:0};
+ return {descriptions,build,selected:1};
 })();

@@ -1,23 +1,77 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 · Anna Wilshusen Gaska</title>
-<link rel="stylesheet" href="/room.css?v=16">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 · AWG Archive</title>
 <style>
-body.error-page{min-height:100vh;display:flex;flex-direction:column}
-.error-page header{border-bottom:1px solid var(--line)}
-.error-page .top{width:min(91%,675px);margin:auto}
-.error-page main{flex:1;display:grid;align-content:center;padding-block:55px;min-height:65vh;position:relative}
-.error-page h1{font:400 clamp(56px,12vw,100px)/.93 Baskerville,Georgia,serif;letter-spacing:-.06em;margin:22px 0}
-.error-page .note{max-width:36ch;margin:0 0 34px}
-.error-page .rail{width:100%}
-.error-page footer{margin-top:auto}
-#lost-stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-#lost-stars i{position:absolute;background:var(--hi);border-radius:50%;box-shadow:0 0 4px var(--hi);animation:glow 4s infinite alternate}
-@keyframes glow{from{opacity:.15}to{opacity:.6}}
-@media(prefers-reduced-motion:reduce){#lost-stars i{animation:none}}
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#352b29;--fg:#f0e5df;--hi:#e1beb3;--dim:#c7b5af;--line:#665a56}
+:root.light{color-scheme:light;--bg:#f4eae0;--fg:#33251f;--hi:#784434;--dim:#625148;--line:#baaa9c}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.5 Arial,sans-serif;display:flex;flex-direction:column}
+a,button{color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font:inherit}button:hover,a:hover{color:var(--hi)}:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);font:11px/1.5 "Courier New",monospace;letter-spacing:.025em}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px clamp(14px,3vw,34px);gap:12px;min-height:50px}
+.brand{font-weight:bold;white-space:nowrap;letter-spacing:.04em}
+.status{color:var(--dim);text-align:right;white-space:nowrap}
+.band{border-block:1px solid var(--line)}
+.strip{display:flex;align-items:center;gap:10px;width:100%;padding:3px clamp(14px,3vw,34px);color:var(--dim);font-size:10px;overflow:hidden;white-space:nowrap}
+.tape{min-width:0;flex:1;display:flex;justify-content:flex-end;align-items:center;overflow:hidden;white-space:pre;color:var(--hi);max-width:950px}
+.tape span{flex:none}.caret{display:inline-block;width:5px;height:10px;background:var(--hi);animation:blink 1s steps(1) infinite;flex:none;margin-left:3px}
+@keyframes blink{50%{opacity:0}}
+#stars{position:fixed;inset:0;pointer-events:none}
+#stars i{position:absolute;background:var(--hi);box-shadow:0 0 4px var(--hi);border-radius:50%;animation:twinkle 5s infinite alternate}
+@keyframes twinkle{from{opacity:.12}to{opacity:.58}}
+main{position:relative;flex:1;width:min(90%,675px);margin:auto;display:grid;align-content:center;padding:55px 0;min-height:67vh}
+.rail{display:flex;justify-content:space-between;gap:16px;padding-bottom:13px;border-bottom:1px solid var(--line);font:11px/1.5 "Courier New",monospace;color:var(--dim);letter-spacing:.045em}
+h1{font:400 clamp(45px,9vw,95px)/.93 Baskerville,Georgia,serif;letter-spacing:-.06em;margin:28px 0 22px;white-space:normal;overflow-wrap:normal}
+.note{font:italic 22px/1.35 Georgia,serif;max-width:34ch;margin:0 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px 25px;align-items:center;font:12px/1.5 "Courier New",monospace;color:var(--hi)}
+#wait{border-bottom:1px solid var(--hi);padding:4px 0}
+#receiver{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;animation:open .3s ease}
+#receiver[hidden]{display:none}
+.receiver-head{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font:11px "Courier New",monospace;margin-bottom:12px}
+#transmission{font:13px/1.7 "Courier New",monospace;color:var(--hi);letter-spacing:.07em;height:7em;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;margin:0}
+#elapsed-wait{color:var(--dim)}
+@keyframes open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+footer{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:min(90%,675px);margin:0 auto;border-top:1px solid var(--line);padding:17px 0 26px;color:var(--dim);font:10px/1.4 "Courier New",monospace}
+.infinity{font:28px Georgia,serif;color:var(--hi);justify-self:end}.footer-signal{display:flex;justify-content:center;align-items:center;white-space:nowrap;grid-column:2}.footer-signal .caret{height:10px;width:5px;margin-left:4px}
+@media(max-width:500px){.top{padding:13px 15px}.strip{padding:3px 15px;gap:6px}.elapsed-label{display:none}main{min-height:65vh;padding:34px 0}h1{font-size:clamp(43px,11vw,57px)}.note{font-size:19px}footer{grid-template-columns:1fr 1fr;row-gap:8px}.footer-signal{grid-column:1/-1;grid-row:2}.infinity{grid-column:2;grid-row:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
-<body class="error-page"><div id="lost-stars" aria-hidden="true"></div>
-<header><div class="top"><a class="brand" href="/">AWG / ARCHIVE</a><span class="id">QUERY STATUS: FAILED</span></div></header>
-<main class="wrap"><div class="rail"><span>ERROR 404</span><span>OBJECT ID: UNKNOWN</span></div><h1>Object not found.</h1><p class="note">The requested information may not yet have been produced by Subject M.</p><a class="back" href="/#browse">← RETURN TO ARCHIVE</a></main>
-<footer class="wrap"><a href="/">Anna Wilshusen Gaska</a><span>THE MONKEY IS STILL TYPING...</span><a class="infinity" href="/portfolio.html" aria-label="Infinite monkey theorem">∞</a></footer>
-<script>try{document.documentElement.classList.toggle('light',localStorage.getItem('awg-theme')==='light')}catch{};const sky=document.getElementById('lost-stars');for(let i=0;i<30;i++){const s=document.createElement('i');s.style.cssText='left:'+((i*61.8034+10)%100)+'%;top:'+((i*i*13.7+17)%100)+'%;width:'+ (1+i%3)+'px;height:'+(1+i%3)+'px;animation-delay:-'+i*.27+'s';sky.append(s)}</script>
-</body></html>
+<body><div id="stars" aria-hidden="true"></div>
+<header><div class="top"><a class="brand" href="/">AWG / ARCHIVE</a><span class="status">QUERY STATUS: FAILED</span></div>
+<div class="band"><div class="strip"><span><span class="elapsed-label">ELAPSED </span><time id="elapsed"></time></span><span>OUTPUT:</span><div class="tape" aria-hidden="true"><span id="output"></span><i class="caret"></i></div></div></div></header>
+<main><div class="rail"><span>ERROR 404</span><span>OBJECT ID: UNKNOWN</span></div><h1>0B1EC7 N07 F0UND</h1><p class="note">The requested information may not yet have been produced by Subject M.</p>
+<div class="actions"><a href="/#browse">← RETURN TO ARCHIVE</a><button type="button" id="wait" aria-expanded="false" aria-controls="receiver">WAIT UNTIL IT'S PRODUCED ↘</button></div>
+<section id="receiver" hidden aria-label="Subject M's live transmission"><div class="receiver-head"><span>SUBJECT M · LIVE TRANSMISSION</span><span id="elapsed-wait">0 KEYS</span></div><p id="transmission" aria-hidden="true"></p><span class="id" style="font:11px 'Courier New',monospace;color:var(--dim)">STATUS: STILL TYPING...</span></section></main>
+<footer><a href="/">Anna Wilshusen Gaska</a><span class="footer-signal">THE MONKEY IS STILL TYPING...<i class="caret" aria-hidden="true"></i></span><a class="infinity" href="/portfolio.html" aria-label="Infinite monkey theorem">∞</a></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),alphabet='abcdefghijklmnopqrstuvwxyz     ',epoch=Date.parse('2026-10-04T14:54:00+02:00'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const read=key=>{try{return localStorage.getItem(key)}catch{return null}};
+function save(key,value){try{localStorage.setItem(key,value)}catch{}}
+document.documentElement.classList.toggle('light',read('awg-theme')==='light');
+let state={};try{state=JSON.parse(read('subjectMState')||'{}')||{}}catch{}
+let output=typeof state.output==='string'?state.output.slice(-500):read('subjectMOutput')||'';
+let count=Number.isSafeInteger(state.strokes)&&state.strokes>=0?state.strokes:0;
+let targetWord=/^[a-z]{1,16}$/.test(state.targetWord||'')?state.targetWord:'',since=Number.isSafeInteger(state.since)?Math.max(0,Math.min(count,state.since)):0;
+let lastMatch=typeof state.lastMatch==='string'?state.lastMatch:'—',result=typeof state.result==='string'?state.result:'',input=typeof state.input==='string'?state.input:'me';
+let opened=false,waitSince=count;
+const words=new Set('awe sky ray sun ink sea art air eye see you the and owl one cat dot moon star time dust love anna'.split(' '));
+while(output.length<160)output+=alphabet[Math.floor(Math.random()*alphabet.length)];
+function persist(){save('subjectMState',JSON.stringify({output,strokes:count,targetWord,lastMatch,since,result,input}));save('subjectMOutput',output)}
+function clock(){let t=Math.max(0,Math.floor((Date.now()-epoch)/1000)+73*86400+16*3600+42*60+8);$('elapsed').textContent='1.38 × 10¹⁰Y '+String(Math.floor(t/86400)%365).padStart(3,'0')+'D '+[Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function draw(){ $('output').textContent=output.slice(-220);if(opened){$('transmission').textContent=output.slice(-480)+'▏';$('transmission').scrollTop=$('transmission').scrollHeight;$('elapsed-wait').textContent=(count-waitSince)+' KEYS'}}
+function tick(){
+ if(!document.hidden){
+  output=(output+alphabet[Math.floor(Math.random()*alphabet.length)]).slice(-500);count++;
+  if(targetWord&&count-since>=targetWord.length&&output.endsWith(targetWord)){
+   lastMatch=targetWord.toUpperCase()+' · KEY '+count;result='M typed “'+targetWord+'” after '+(count-since)+' keystrokes.';targetWord='';persist();
+  }else if(output.endsWith(' ')){
+   const word=output.slice(0,-1).split(' ').pop();if(words.has(word))lastMatch=word.toUpperCase()+' · KEY '+count;
+  }
+  if(!reduced.matches||count%5===0)draw();
+ }
+ setTimeout(tick,70+Math.random()*240)
+}
+$('wait').onclick=()=>{opened=!opened;$('receiver').hidden=!opened;$('wait').setAttribute('aria-expanded',String(opened));$('wait').textContent=opened?'STOP WAITING ↖':"WAIT UNTIL IT’S PRODUCED ↘";if(opened){waitSince=count;draw()}};
+for(let i=0;i<32;i++){const star=document.createElement('i');star.style.cssText='left:'+((i*61.8034+10)%100)+'%;top:'+((i*i*13.7+17)%100)+'%;width:'+(1+i%3)+'px;height:'+(1+i%3)+'px;animation-delay:-'+i*.27+'s';$('stars').append(star)}
+clock();setInterval(()=>{if(!document.hidden){clock();persist()}},1000);window.addEventListener('pagehide',persist);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();else draw()});draw();tick();
+})();
+</script></body></html>

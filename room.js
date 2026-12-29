@@ -34,7 +34,8 @@ $('theme').onclick=()=>{
 };
 // The label changes once per visit. Its URL and folder stay 'random'.
 const alphabet='abcdefghijklmnopqrstuvwxyz';
-const gibberish=Array.from({length:10},()=>alphabet[Math.floor(Math.random()*26)]).join('');
+const randomLetters=()=>Array.from({length:10},()=>alphabet[Math.floor(Math.random()*26)]).join('');
+let gibberish=randomLetters();
 const notes=['Physics, philosophy and '+gibberish+'.','Simulations and mathematical experiments.','Scores and pieces in progress.','Questions about ordinary things.','Experiments and things I’ve built.','Curriculum vitae.'];
 function home(){
  const rows=sections.map(([key,group,title],i)=>
@@ -70,17 +71,16 @@ function dateLabel(o){
 const randomYears={};
 function randomYear(id){
  if(!randomYears[id]){
-  const stored=read('awg-unknown-year-'+id);
-  randomYears[id]=/^\d{4}$/.test(stored||'')?stored:String(Math.floor(Math.random()*10000)).padStart(4,'0');
-  save('awg-unknown-year-'+id,randomYears[id]);
+  randomYears[id]=String(Math.floor(Math.random()*10000)).padStart(4,'0');
  }
  return randomYears[id];
 }
 function dateSlot(o){
  return '<span class="id year" data-date="'+esc(o.section+'/'+o.id)+'">'+dateLabel(o)+'</span>';
 }
-const unknownPianoAuthor=Array.from({length:10},()=>alphabet[Math.floor(Math.random()*26)]).join('');
+let unknownPianoAuthor=randomLetters();
 const openMarginalia=new Set();
+let pianoInfoOpen=false;
 function pianoRow(o){
  const detail=o.marginalia||o.arrangement,open=openMarginalia.has(o.id),label=o.arrangement?'Source':'Marginalia';
  const url=esc(link(o));
@@ -92,8 +92,12 @@ function pianoRow(o){
  ${detail?`<div class="piano-marginalia" id="detail-${esc(o.id)}" ${open?'':'hidden'}>${o.marginalia?`<p>${esc(o.marginalia)}</p>`:`<a href="${esc(o.arrangement)}" target="_blank" rel="noopener">Interstellar · Piano arrangement on YouTube ↗</a>`}</div>`:''}</div>`;
 }
 $('page').addEventListener('click',e=>{
- const info=e.target.closest('.piano-art,.piano-info-close');
- if(info){const popup=$('piano-explanation'),trigger=document.querySelector('.piano-art');if(popup&&trigger){popup.hidden=info.classList.contains('piano-info-close')||!popup.hidden;trigger.setAttribute('aria-expanded',String(!popup.hidden));if(popup.hidden)trigger.focus()}return}
+ const info=e.target.closest('.piano-art');
+ if(info){
+  const popup=$('piano-explanation');
+  if(popup){pianoInfoOpen=!pianoInfoOpen;popup.hidden=!pianoInfoOpen;info.setAttribute('aria-expanded',String(pianoInfoOpen));document.dispatchEvent(new CustomEvent('archive:piano-info',{detail:{open:pianoInfoOpen}}))}
+  return;
+ }
  const button=e.target.closest('.marginalia-toggle');if(!button)return;
  const detail=$(button.getAttribute('aria-controls'));if(!detail)return;
  detail.hidden=!detail.hidden;button.setAttribute('aria-expanded',String(!detail.hidden));
@@ -113,7 +117,7 @@ function collection([key,group,title,hint],filter){
  const current=choices.find(c=>c[0]===filter)||choices[0];
  const shown=items.filter(current[2]);
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
- ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="false" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" hidden><button type="button" class="piano-info-close" aria-label="Close explanation">×</button><span class="id">${esc(MusicFigures.descriptions[MusicFigures.selected][1])}</span><h2>${esc(MusicFigures.descriptions[MusicFigures.selected][0])}</h2><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></aside></div>` : `<div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>`}
+ ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="${pianoInfoOpen}" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" ${pianoInfoOpen?'':'hidden'}><canvas class="piano-label-dots" aria-hidden="true"></canvas><div class="piano-label-copy"><strong>${esc(MusicFigures.descriptions[MusicFigures.selected][1])} · ${esc(MusicFigures.descriptions[MusicFigures.selected][0].toUpperCase())}</strong><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></div></aside></div>` : `<div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>`}
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
  <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
@@ -145,10 +149,19 @@ function objectPage([key,group,title],o,filter){
   ${text?'<p class="prose">'+esc(text)+'</p>':''}
  </article>`;
 }
+let previousSection=null;
 function route(){
  const sameHome=!!document.querySelector("#page .home");
  const [path,query]=location.hash.slice(1).split('?');
  const [key,id]=path.split('/');
+ if(key!==previousSection){
+  for(const id of Object.keys(randomYears))delete randomYears[id];
+  if(key==='piano'){unknownPianoAuthor=randomLetters();pianoInfoOpen=false;}
+  if(key==='writings'){gibberish=randomLetters();notes[0]='Physics, philosophy and '+gibberish+'.'}
+  previousSection=key;
+ }
+ // The CV has no catalogue entries to refresh. Keep its existing animation intact.
+ if(key==='cv'&&document.querySelector('#page .cv-particle-story'))return;
  const filter=new URLSearchParams(query).get('filter');
  const section=sections.find(s=>s[0]===key);
  const item=section&&records(section[1]).find(o=>o.id===id);
@@ -162,6 +175,7 @@ function route(){
   $('browse').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   $('browse').focus({preventScroll:true});
  }else window.scrollTo({top:0,behavior:key==='home'&&sameHome&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+ document.dispatchEvent(new CustomEvent('archive:route',{detail:{key}}));
 }
 window.addEventListener('hashchange',()=>{route();if(location.hash!=='#browse')$('page').focus({preventScroll:true})});
 route();
@@ -251,6 +265,20 @@ function tick(){
 clock();refreshPaper();tick();
 setInterval(()=>{if(!document.hidden){clock();persistM()}},1000);
 window.addEventListener('pagehide',persistM);
+window.addEventListener('pageshow',e=>{
+ if(!e.persisted)return;
+ try{
+  const fresh=JSON.parse(read('subjectMState')||'{}');
+  if(!fresh||!Number.isSafeInteger(fresh.strokes)||fresh.strokes<strokes)return;
+  if(typeof fresh.output==='string')output=fresh.output.slice(-500);
+  strokes=fresh.strokes;targetWord=/^[a-z]{1,16}$/.test(fresh.targetWord||'')?fresh.targetWord:'';
+  since=Number.isSafeInteger(fresh.since)?Math.max(0,Math.min(strokes,fresh.since)):0;
+  if(typeof fresh.lastMatch==='string')lastMatch=fresh.lastMatch;
+  if(typeof fresh.result==='string')lastResult=fresh.result;
+  if(typeof fresh.input==='string')$('word').value=fresh.input;
+  $('result').textContent=lastResult;motionChange();refreshPaper();
+ }catch{}
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persistM()});
 function gravity(){
  const sky=$('sky');

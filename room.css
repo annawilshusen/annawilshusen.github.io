@@ -394,26 +394,45 @@ article.writing{display:flex;flex-direction:column;flex:1;width:100%;margin:0}
 :root.light{--bg:#f4eae0;--fg:#33251f;--hi:#784434;--dim:#625148;--paper:#f4eae0;--ink:#33251f;--mark:#784434}
 :root.light body{--line:#baaa9c;--tint:#ede0d4}
 :root.light #sky span{background:#926451;box-shadow:0 0 4px #a37b68}
-.piano-head{position:relative}
-.piano-art{cursor:pointer;min-width:0;position:relative;align-self:center}
-.piano-explanation{position:absolute;z-index:4;right:0;top:100%;width:min(310px,95vw);background:var(--bg);border:1px solid var(--line);padding:16px 21px;box-shadow:0 12px 30px #0002;font:14px/1.5 Georgia,serif}
-.piano-explanation[hidden]{display:none}
-.piano-explanation h2{font-size:21px;margin:6px 0 9px;letter-spacing:-.025em}
-.piano-info-close{position:absolute;top:7px;right:11px;font-size:21px;color:var(--hi)}
+/* Major-third explanation: an adjacent, fixed-size area, never a new row. */
+.piano-head{position:relative;grid-template-columns:minmax(0,1fr) 146px 162px;gap:8px;align-items:center;min-height:110px}
+.piano-art{cursor:pointer;min-width:0;position:relative;align-self:center;height:100px}
+.piano-explanation{height:92px;width:100%;position:relative;align-self:center;visibility:visible;opacity:1;transition:opacity .25s ease}
+.piano-explanation[hidden]{display:block;visibility:hidden;opacity:0;pointer-events:none}
+.piano-label-dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.piano-label-copy{position:relative;padding:10px 4px;opacity:0;transition:opacity .6s ease}
+.piano-label-copy.ready{opacity:1}
+.piano-label-copy strong{display:block;color:var(--hi);font:11px/1.4 "Courier New",monospace;letter-spacing:.03em;margin-bottom:7px}
+.piano-label-copy p{color:var(--fg);font:13px/1.4 Georgia,serif;margin:0}
+@media(min-width:1040px){
+ .piano-head{grid-template-columns:minmax(0,1fr) 174px}
+ .piano-head .piano-explanation{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);width:162px}
+}
+@media(max-width:700px){
+ .piano-head{grid-template-columns:minmax(0,1fr) 132px;gap:6px;min-height:91px}
+ .piano-art{height:88px}
+ .piano-explanation{position:absolute;right:138px;top:50%;transform:translateY(-50%);width:min(162px,calc(100% - 138px));background:var(--bg);z-index:3;box-shadow:-10px 0 15px var(--bg)}
+}
+@media(max-width:520px){.piano-label-copy p{font-size:12px}}
 .pending-link{opacity:.64;cursor:default}
 .pending-link span{font-size:10px}
-.cv-particle-story{position:relative;width:min(920px,92vw);margin:35px 0 16px 50%;transform:translateX(-50%);min-height:530px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:140px 160px 128px auto;align-items:start;gap:0;isolation:isolate}
-.cv-particle-story p{font:normal clamp(13px,1.7vw,17px)/1.52 Georgia,serif;color:var(--fg);margin:0;position:relative;z-index:1;max-width:none;transition:opacity .7s ease}
-.cv-intro{grid-area:1/2/2/8;align-self:end}
-.cv-ribbon-space{grid-area:2/1/3/13;min-height:150px}
-.cv-thought{grid-area:3/6/4/12;align-self:center}
-.cv-finite{grid-area:4/3/5/11;align-self:center;padding-top:26px}
+/* CV composition 01: the chosen course-of-a-life ribbon and spiral. */
+.cv-particle-story{position:relative;flex:none;align-self:flex-start;width:min(920px,90vw);height:clamp(470px,57vw,590px);margin:20px 0 16px 50%;transform:translateX(-50%);isolation:isolate}
+.cv-particle-story p{position:absolute;z-index:1;margin:0;font:normal clamp(13px,1.65vw,17px)/1.52 Georgia,serif;color:var(--fg);transition:opacity .55s;max-width:100%}
+.cv-particle-story .cv-intro{left:8%;top:15%;width:48%}
+.cv-particle-story .cv-thought{left:49%;top:57%;width:46%}
+.cv-particle-story .cv-finite{left:22%;top:87%;width:62%}
+.cv-ribbon-space{display:none}
 .cv-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .cv-particle-story.assembling p{opacity:0}
-@media(max-width:600px){
- .cv-particle-story{width:100%;grid-template-columns:1fr;grid-template-rows:auto 200px auto auto;gap:13px;min-height:0;margin-top:32px}
- .cv-intro,.cv-ribbon-space,.cv-thought,.cv-finite{grid-column:1;grid-row:auto}
- .cv-particle-story p{font-size:14px}
- .cv-finite{padding-top:16px}
+@media(max-width:640px){
+ .cv-particle-story{width:100%;height:auto;min-height:0;display:grid;grid-template-rows:auto 230px auto auto;gap:18px;padding:8px 0 10px}
+ .cv-particle-story p{position:relative!important;left:auto!important;top:auto!important;width:100%!important;text-align:left!important;font-size:14px}
+ .cv-particle-story .cv-intro{grid-row:1}
+ .cv-ribbon-space{display:block;grid-row:2}
+ .cv-particle-story .cv-thought{grid-row:3}
+ .cv-particle-story .cv-finite{grid-row:4}
 }
-@media(prefers-reduced-motion:reduce){.cv-particle-story p{transition:none}}
+@media(prefers-reduced-motion:reduce){.cv-particle-story p,.piano-label-copy{transition:none}}
+
+@media(max-width:580px){#lore{justify-self:center;justify-content:center;text-align:center}}
