@@ -35,6 +35,7 @@ function fly(){
   ship.style.transform='translate3d('+(x-radius)+'px,'+(y-radius)+'px,0)';
   icon.style.transform='rotate('+angle+'deg)';
   ship.dataset.side=x<innerWidth/2?'left':'right';
+  document.dispatchEvent(new CustomEvent('ship-position',{detail:{x,y}}));
  }
  function step(now){
   const dt=last===null?0:Math.min(.08,(now-last)/1000);
