@@ -298,5 +298,15 @@ const archive = [
     ],
     "link": "https://youtu.be/sJOWalW9jpY?si=56FmeB1gJAOsuYop",
     "linkLabel": "WATCH VIDEO"
+  },
+  {
+    "id": "P-44F87E",
+    "section": "piano",
+    "category": "sight-reading",
+    "title": "Zoetrope",
+    "composer": "Joep Beving",
+    "period": "2015",
+    "short": "Joep Beving",
+    "link": "files/scores/P-44F87E-cf74d523.pdf"
   }
 ];
