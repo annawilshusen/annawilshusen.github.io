@@ -65,6 +65,8 @@ const archive = [
     },
     {
         id: "P-001",
+        period: "Suite published · 1908",
+        marginalia: "How long can you practise scales before your mind starts to wander? The title borrows Muzio Clementi’s Gradus ad Parnassum, a formidable collection of piano studies. Debussy turns the daily finger drill into a joke. Listen for the moment the exercise slips into a daydream, then races to catch up. He dedicated Children’s Corner to his daughter Claude-Emma, nicknamed Chouchou.",
         year: "2026",
         section: "piano",
         category: "repertoire",
@@ -78,7 +80,7 @@ const archive = [
         linkLabel: "OPEN SCORE"
     },
     {
-        id: "P-002",
+        id: "P-002", period: "Score copyright · 1972",
         section: "piano",
         category: "repertoire",
         year: "2026",
@@ -87,6 +89,79 @@ const archive = [
         short: "William Gillock",
         link: "files/scores/valse-etude.pdf"
     },
+{
+    "id": "P-003",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Ala",
+    "short": "Joep Beving",
+    "composer": "Joep Beving",
+    "period": "Released · 2019",
+    "link": "files/scores/Ala.pdf"
+},
+{
+    "id": "P-004",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Ab Ovo",
+    "short": "Joep Beving",
+    "composer": "Joep Beving",
+    "period": "Released · 2017",
+    "link": "files/scores/AbOvo.pdf",
+    "marginalia": "Ab ovo means “from the egg” in Latin, a way of saying “from the very beginning”. Try following the lowest note through the opening, then listen again for the melody above it."
+},
+{
+    "id": "P-005",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Ballads at Sunset",
+    "short": "Alej",
+    "composer": "Alej",
+    "period": "Piano version · 2023",
+    "link": "files/scores/BalladsAtSunset.pdf"
+},
+{
+    "id": "P-006",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Christmas Rock",
+    "short": "",
+    "composer": "",
+    "period": "Undated",
+    "link": "files/scores/ChristmasRock.pdf"
+},
+{
+    "id": "P-007",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Interstellar — Fragment",
+    "short": "Hans Zimmer",
+    "composer": "Hans Zimmer",
+    "period": "Film score · 2014",
+    "link": "files/scores/Interstellar.pdf",
+    "arrangement": "https://youtu.be/RsV9WGm_J_c?is=Zy6yhw9fq6_Pw9p5"
+},
+{
+    "id": "P-008",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "La Valse d’Amélie",
+    "short": "Yann Tiersen",
+    "composer": "Yann Tiersen",
+    "period": "Soundtrack · 2001",
+    "link": "files/scores/LaValseAmelie.pdf",
+    "marginalia": "The Amélie soundtrack gives this waltz several voices. Once you know the piano version, listen for what the accordion can do with a sustained note that a piano key cannot."
+},
+{
+    "id": "P-009",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Subwoofer Lullaby",
+    "short": "C418",
+    "composer": "C418",
+    "period": "Album release · 2011",
+    "link": "files/scores/SubwooferLullaby.pdf"
+},
     {
         id: "O-001",
         section: "noticing",
@@ -131,7 +206,7 @@ const archive = [
         year: "2026",
         status: "ACTIVE",
         topics: ["IRRIGATION", "ELECTRONICS", "WATER"],
-        link: "projects/irrigation.html",
+        link: "https://annawilshusen.github.io/cada-gota/",
         linkLabel: "OPEN PROJECT"
     },
     {

@@ -19,7 +19,7 @@ function scoreUrl(o){
  const file=[o.link,...(o.links||[]).map(l=>l.url)].find(u=>u&&/^(entries|files)\/.*\.pdf$/i.test(u));
  return file?'score.html?'+new URLSearchParams({file,title:o.title}):'';
 }
-const link=o=>scoreUrl(o)||'#'+sections.find(s=>s[1]===o.section)[0]+'/'+o.id;
+const link=o=>o.id==='X-001'?o.link:scoreUrl(o)||'#'+sections.find(s=>s[1]===o.section)[0]+'/'+o.id;
 const arrow='<span class="arrow" aria-hidden="true">→</span>';
 function theme(light){
  root.classList.toggle('light',light);
@@ -70,6 +70,11 @@ function dateLabel(o){
 function dateSlot(o){
  return '<span class="id year" data-date="'+esc(o.section+'/'+o.id)+'">'+dateLabel(o)+'</span>';
 }
+function pianoRow(o){
+ const detail=o.marginalia||o.arrangement;
+ return `<div class="piece"><a class="entry" href="${esc(link(o))}"><span class="id">${esc(o.id)}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.composer||o.short||'')}</span></span><span class="id year">${esc(o.period||o.year||o.uploaded||'')}</span>${arrow}</a>
+ ${detail?`<details><summary>${o.arrangement?'Arrangement source':'Marginalia'}</summary>${o.marginalia?`<p>${esc(o.marginalia)}</p>`:`<a href="${esc(o.arrangement)}" target="_blank" rel="noopener">Interstellar · Piano arrangement on YouTube ↗</a>`}</details>`:''}</div>`;
+}
 function collection([key,group,title,hint],filter){
  const items=records(group);
  const choices=[['all','All',()=>true]];
@@ -84,7 +89,7 @@ function collection([key,group,title,hint],filter){
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
  <div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
- <div>${shown.map(o=>`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
+ <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
 function curriculum(){
  $('page').innerHTML=`<article class="writing"><a class="back" href="#browse">← ARCHIVE</a>
@@ -102,6 +107,7 @@ function objectPage([key,group,title],o,filter){
   <div class="rail"><a class="back" href="#${key}${filter?'?filter='+encodeURIComponent(filter):''}">← ${title.toUpperCase()}</a><span>${esc(o.id)}</span>${dateSlot(o)}</div>
   <h1>${esc(o.title)}</h1>
   ${o.short?'<p class="abstract">'+esc(o.short)+'</p>':''}
+  ${o.id==='X-002'?'<iframe class="cloud-film" src="https://www.youtube-nocookie.com/embed/sJOWalW9jpY" title="Cloud chamber experiment" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':''}
   ${links.length?'<div class="documents">'+links.map(l=>`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`).join('')+'</div>':''}
   ${text?'<p class="prose">'+esc(text)+'</p>':''}
  </article>`;
