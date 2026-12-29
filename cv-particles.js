@@ -67,7 +67,7 @@ function build(animate=true){
  points=[];artwork();
  let anim=animate&&!reduced.matches;
  if(anim){try{textPoints()}catch{anim=false}}
- ready=!anim;stage.classList.toggle('assembling',anim);s=performance.now()-(ready?3500:0);lastPaint=0;started=true;wake();
+ ready=!anim;stage.classList.toggle('assembling',anim);s=performance.now()-(ready?3500:0);lastPaint=0;started=true;trackShip();wake();
 }
 function paint(now){
  raf=0;if(!stage?.isConnected||!started)return;
@@ -78,7 +78,7 @@ function paint(now){
  for(const p of points){
   const u=clamp((t-p.lag)/p.travel),e=1-(1-u)**3,x=p.sx+(p.x-p.sx)*e,y=p.sy+(p.y-p.sy)*e+Math.sin(Math.PI*u)*20*Math.sin(p.phase),fade=p.kind==='text'?1-clamp((t-2.25)/.72):1;if(fade<=0)continue;
   const glow=p.kind==='art'?.83+.17*Math.sin(p.phase):.89+.11*Math.sin(p.phase);
-  const target=p.kind==='art'&&pointer?Math.exp(-((x-pointer.x)**2+(y-pointer.y)**2)/1900):0;
+  const target=p.kind==='art'?Math.max(brightness(x,y,pointer),brightness(x,y,shipGlow)):0;
   p.light+=.20*(target-p.light);if(Math.abs(target-p.light)>.006)active=true;
   ctx.globalAlpha=clamp((p.a*u*fade*glow)+p.light*.43*u);ctx.beginPath();ctx.arc(x,y,p.r+p.light*.28,0,T);ctx.fill();
   if(p.light>.14){ctx.globalAlpha=p.light*.13;ctx.beginPath();ctx.arc(x,y,p.r+1.1*p.light,0,T);ctx.fill()}
@@ -97,7 +97,22 @@ function stop(){
  cancelAnimationFrame(raf);raf=0;clearTimeout(resizeTimer);
  visibilityObserver?.disconnect();resizeObserver?.disconnect();visibilityObserver=resizeObserver=null;
  if(stage){stage.removeEventListener('pointermove',hover);stage.removeEventListener('pointerleave',leave);stage.classList.remove('assembling')}
- stage=canvas=ctx=null;points=[];W=H=0;started=false;ready=false;pointer=null;pausedAt=0;
+ stage=canvas=ctx=null;points=[];W=H=0;started=false;ready=false;pointer=shipGlow=null;pausedAt=0;
+}
+let shipPosition=null,shipGlow=null;
+function trackShip(){
+ if(!started||!stage||!shipPosition)return;
+ const b=stage.getBoundingClientRect(),x=shipPosition.x-b.left,y=shipPosition.y-b.top;
+ const inside=x>=0&&x<=b.width&&y>=0&&y<=b.height;
+ if(!inside&&!shipGlow)return;
+ if(inside&&shipGlow?.x===x&&shipGlow.y===y)return;
+ shipGlow=inside?{x,y}:null;
+ wake();
+}
+document.addEventListener('ship-position',e=>{shipPosition=e.detail;trackShip()});
+window.addEventListener('scroll',trackShip,{passive:true});
+function brightness(x,y,source){
+ return source?Math.exp(-((x-source.x)**2+(y-source.y)**2)/1900):0;
 }
 function hover(e){if(!stage||!started)return;const b=stage.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top};wake()}
 function leave(){pointer=null;wake()}
@@ -106,6 +121,8 @@ function sync(){
  if(node===stage)return;
  stop();if(!node)return;
  stage=node;canvas=node.querySelector('canvas');ctx=canvas?.getContext('2d');if(!ctx){stage=null;return}
+ // Hide the finished copy before the first paint, even below the fold.
+ stage.classList.toggle('assembling',!reduced.matches);
  stage.addEventListener('pointermove',hover,{passive:true});stage.addEventListener('pointerleave',leave);
  // A visible CV starts immediately. Off-screen artwork starts as the reader reaches it.
  const box=node.getBoundingClientRect();
