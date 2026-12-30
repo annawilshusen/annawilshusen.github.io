@@ -42,3 +42,6 @@ footer.wrap .infinity{grid-area:1/3;justify-self:end;font:28px Georgia}
 .pond-box iframe{border:0}
 
 #page .cv-particle-story.assembling p{opacity:0;transition:none}
+
+.awg-body img{height:auto}
+:root.light .awg-body .awg-dark-image,:root:not(.light) .awg-body .awg-light-image{display:none}
