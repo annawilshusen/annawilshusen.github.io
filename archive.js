@@ -308,16 +308,6 @@ const archive = [
     "link": "files/scores/CityOfStars.pdf"
   },
   {
-    "id": "O-002",
-    "section": "noticing",
-    "title": "provant",
-    "short": "ei",
-    "year": "2026",
-    "link": "https://playgameoflife.com",
-    "linkLabel": "iugyfhgdhjklkhjghf",
-    "webText": "funciona?"
-  },
-  {
     "id": "M-001",
     "title": "Frog homothety",
     "section": "maths",
