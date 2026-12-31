@@ -76,6 +76,12 @@ function randomYear(id){
  }
  return randomYears[id];
 }
+function writingDate(o,filter){
+ if(!o.baccalaureate)return dateSlot(o)
+ const label=filter==='baccalaureate'?writingGroup(o):'Baccalaureate'
+ const year=String(o.year||o.uploaded||'').slice(0,4)
+ return '<span class="id year tagged"><span>'+esc(label)+'</span><time>'+esc(year)+'</time></span>'
+}
 function dateSlot(o){
  return '<span class="id year" data-date="'+esc(o.section+'/'+o.id)+'">'+dateLabel(o)+'</span>';
 }
@@ -109,6 +115,7 @@ function collection([key,group,title,hint],filter){
  const choices=[['all','All',()=>true]];
  if(group==='writing'){
   for(const name of ['physics','philosophy','random'])choices.push([name,name==="random"?gibberish:name,o=>writingGroup(o)===name]);
+  choices.push(['baccalaureate','Baccalaureate',o=>o.baccalaureate])
  }else if(group==='maths'){for(const area of mathAreas)choices.push([area,area,o=>o.category===area]);}else if(group==='piano'){
   for(const [id,label] of [['repertoire','Repertoire'],['easy-pieces','Easy pieces'],['sight-reading','Sight reading']])choices.push([id,label,o=>o.category===id]);
  }else if(!['projects','noticing'].includes(key)) for(const cat of new Set(items.map(o=>o.category).filter(Boolean))){
@@ -118,9 +125,9 @@ function collection([key,group,title,hint],filter){
  const current=choices.find(c=>c[0]===filter)||choices[0];
  const shown=items.filter(current[2]);
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
- ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="${pianoInfoOpen}" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" ${pianoInfoOpen?'':'hidden'}><canvas class="piano-label-dots" aria-hidden="true"></canvas><div class="piano-label-copy"><strong>${esc(MusicFigures.descriptions[MusicFigures.selected][1])} · ${esc(MusicFigures.descriptions[MusicFigures.selected][0].toUpperCase())}</strong><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></div></aside></div>` : `<div class="sectionHead"><h1>${title}</h1><p class="note">${hint}</p></div>`}
+ ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="${pianoInfoOpen}" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" ${pianoInfoOpen?'':'hidden'}><canvas class="piano-label-dots" aria-hidden="true"></canvas><div class="piano-label-copy"><strong>${esc(MusicFigures.descriptions[MusicFigures.selected][1])} · ${esc(MusicFigures.descriptions[MusicFigures.selected][0].toUpperCase())}</strong><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></div></aside></div>` : `<div class="sectionHead">${group==='maths'?'<a class="open-plot" href="#maths/graph">Graph visualizer ↗</a>':''}<h1>${title}</h1><p class="note">${hint}</p></div>`}
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
- <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${group==='maths'?'<span class="id">'+esc(o.kind||'Paper')+' ·</span>':dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
+ <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${group==='maths'?'<span class="id">'+esc(o.kind||'Paper')+' ·</span>':group==='writing'?writingDate(o,current[0]):dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
 function curriculum(){
  $('page').innerHTML=`<article class="writing"><a class="back" href="#browse">← ARCHIVE</a>

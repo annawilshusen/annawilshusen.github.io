@@ -20,7 +20,8 @@ const archive = [
         "label": "OPEN DOCUMENT",
         "url": "files/awg/922b468a79269cc67259ea1753529376.pdf"
       }
-    ]
+    ],
+    "baccalaureate": false
   },
   {
     "id": "W-002",
@@ -71,7 +72,8 @@ const archive = [
       "INTUITION"
     ],
     "link": "files/NomesSeQueNoSeRes.pdf",
-    "linkLabel": "OPEN PAPER"
+    "linkLabel": "OPEN PAPER",
+    "baccalaureate": true
   },
   {
     "id": "W-004",
