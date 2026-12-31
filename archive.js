@@ -108,8 +108,19 @@ const archive = [
     "composer": "Claude Debussy",
     "work": "Children's Corner, L. 113",
     "status": "CURRENT REPERTOIRE",
-    "link": "",
+    "link": "files/scores/doctor-gradus.pdf",
     "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-002",
+    "section": "piano",
+    "title": "Valse Étude",
+    "link": "files/scores/valse-etude.pdf",
+    "category": "repertoire",
+    "composer": "William Gillock",
+    "short": "William Gillock",
+    "marginalia": "provando provando :) he hagut de crear aquest perque per alguna rao github no agafa la nova partitura... que per cert, l'he editat a mà ja que cap de gratuita es sencera :b",
+    "period": "1972"
   },
   {
     "id": "P-003",
@@ -215,16 +226,6 @@ const archive = [
     "link": "files/scores/1stGnossiene.pdf"
   },
   {
-    "id": "P-013",
-    "section": "piano",
-    "category": "easy-pieces",
-    "title": "City of Stars",
-    "short": "Justin Hurwitz",
-    "composer": "Justin Hurwitz",
-    "period": "Soundtrack · 2016",
-    "link": "files/scores/CityOfStars.pdf"
-  },
-  {
     "id": "O-001",
     "section": "noticing",
     "category": "perception",
@@ -297,14 +298,14 @@ const archive = [
     "linkLabel": "WATCH VIDEO"
   },
   {
-    "id": "P-014",
+    "id": "P-013",
     "section": "piano",
-    "category": "sight-reading",
-    "title": "Zoetrope",
-    "composer": "Joep Beving",
-    "period": "2015",
-    "short": "Joep Beving",
-    "link": "files/scores/P-44F87E-cf74d523.pdf"
+    "category": "easy-pieces",
+    "title": "City of Stars",
+    "short": "Justin Hurwitz",
+    "composer": "Justin Hurwitz",
+    "period": "Soundtrack · 2016",
+    "link": "files/scores/CityOfStars.pdf"
   },
   {
     "id": "O-002",
@@ -324,5 +325,15 @@ const archive = [
     "kind": "Game",
     "short": "Can you reach the pond in the fewest half-jumps?",
     "interactive": "frog"
+  },
+  {
+    "id": "P-014",
+    "section": "piano",
+    "category": "sight-reading",
+    "title": "Zoetrope",
+    "composer": "Joep Beving",
+    "period": "2015",
+    "short": "Joep Beving",
+    "link": "files/scores/P-44F87E-cf74d523.pdf"
   }
 ];

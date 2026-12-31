@@ -47,10 +47,7 @@ gravity();
 const view=$('view'),pages=$('pages'),menu=$('menu');
 const params=new URLSearchParams(location.search);
 const file=params.get('file')||(params.get('id')==='P-002'?'files/scores/valse-etude.pdf':'files/scores/doctor-gradus.pdf');
-const prepared={
- 'files/scores/doctor-gradus.pdf':{title:'Doctor Gradus ad Parnassum · Debussy',prefix:'page',count:5,w:1785,x:70,y:80,width:1650,height:2390},
- 'files/scores/valse-etude.pdf':{title:'Valse Étude · William Gillock',prefix:'gillock',count:4,w:1788,x:116,y:98,width:1604,height:2308}
-}[file];
+const prepared=null;
 const key='music:'+file;
 let total=0,double=false,layout=0,zoom=1,unit=0,ratio=1650/2390,offset=0;
 let saved=0,hideTimer,saveTimer,observer;
@@ -155,7 +152,7 @@ function fail(){view.hidden=true;$('error').hidden=false}
 async function load(){
  const url=new URL(file,location.href);
  if(!/^(entries|files)\/.+\.pdf$/i.test(file)||url.origin!==location.origin)throw Error('Invalid PDF');
- $('pdf').href=$('fallback').href=file==='files/scores/doctor-gradus.pdf'?'reader/doctor-gradus.pdf':file;
+ $('pdf').href=$('fallback').href=file;
 
  let pdf;
  if(prepared){total=prepared.count;ratio=prepared.width/prepared.height;document.title=prepared.title}
@@ -163,7 +160,9 @@ async function load(){
   document.title=params.get('title')||'Piano';
   const lib=await import('./reader/pdf.min.mjs');
   lib.GlobalWorkerOptions.workerSrc=new URL('reader/pdf.worker.min.mjs',location.href).href;
-  pdf=await lib.getDocument(file).promise;total=pdf.numPages;
+  url.searchParams.set('v',String(Date.now()));
+  $('pdf').href=$('fallback').href=url.href;
+  pdf=await lib.getDocument(url.href).promise;total=pdf.numPages;
   const first=(await pdf.getPage(1)).getViewport({scale:1});ratio=first.width/first.height;
  }
  for(let n=1;n<=total;n++){
