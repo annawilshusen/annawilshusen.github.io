@@ -112,17 +112,6 @@ const archive = [
     "linkLabel": "OPEN SCORE"
   },
   {
-    "id": "P-002",
-    "period": "Score copyright · 1972",
-    "section": "piano",
-    "category": "repertoire",
-    "year": "2026",
-    "title": "Valse Étude",
-    "composer": "William Gillock",
-    "short": "William Gillock",
-    "link": "files/scores/valse-etude.pdf"
-  },
-  {
     "id": "P-003",
     "section": "piano",
     "category": "easy-pieces",
