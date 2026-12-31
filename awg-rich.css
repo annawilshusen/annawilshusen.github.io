@@ -19,7 +19,7 @@
 .awg-body .awg-footnote:not(.awg-footnote+.awg-footnote){border-top:1px solid var(--line);margin-top:42px;padding-top:15px}
 .awg-body :is(h1,h2,h3,h4,p,sup){scroll-margin-top:135px}
 @media(max-width:1169px){.awg-toc{align-self:flex-end;width:fit-content;max-width:100%;margin-left:auto!important}}
-.awg-toc{font:13px/1.5 Georgia;color:var(--dim);margin:24px 0}
+.awg-toc{font:13px/1.5 Georgia;color:var(--dim);margin:0 0 8px}
 .awg-toc summary{cursor:pointer;color:var(--hi);font:11px monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 .awg-toc button{display:block;text-align:left;padding-block:5px;overflow-wrap:anywhere}
 .awg-toc button.here{color:var(--gold)}
@@ -45,3 +45,93 @@ footer.wrap .infinity{grid-area:1/3;justify-self:end;font:28px Georgia}
 
 .awg-body img{height:auto}
 :root.light .awg-body .awg-dark-image,:root:not(.light) .awg-body .awg-light-image{display:none}
+.awg-graph{margin:1em auto;max-width:100%;text-align:left}
+.awg-graph canvas{width:100%;height:auto;display:block}
+.awg-graph .vars{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:13px system-ui}
+.awg-graph label:not([hidden]){display:flex;align-items:center;gap:4px;max-width:100%}
+.awg-graph input{padding:5px;width:70px;max-width:100%;color:inherit;background:transparent;border:1px solid currentColor}
+.awg-graph input[type=text]{width:170px}
+.awg-graph input[type=checkbox]{width:auto}
+.awg-graph .vars button,.awg-graph summary{cursor:pointer;color:inherit;text-decoration:underline;padding:6px}
+.awg-graph small{display:block;color:inherit}
+.awg-body :is(.paper-abstract,.paper-theorem,.paper-definition,.paper-proof,details,pre){padding:12px 16px;border-left:1px solid var(--hi);background:var(--tint)}
+.awg-body :is(.paper-figure,.paper-table){font-size:.87em;text-align:center;color:var(--dim)}
+.awg-body .paper-equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.awg-body :is(summary,[data-jump],img){cursor:pointer}
+.awg-body :is([data-jump],summary,.section-copy){font:inherit;color:var(--hi)}
+.awg-body .section-copy{font:14px Georgia;padding:0 6px;opacity:.5}
+.awg-body .section-copy:is(:hover,:focus){opacity:1}
+.table-scroll,.awg-body pre,.awg-body .katex-display,.awg-sim pre{max-width:100%;overflow:auto;white-space:pre}
+.table-scroll table{table-layout:auto;width:max-content;min-width:100%;white-space:normal}
+.table-scroll :is(td,th){min-width:8ch;max-width:38ch;overflow-wrap:normal}
+.awg-body,.awg-body .katex-display,.awg-body .katex-display>.katex{min-width:0}
+.awg-body .katex-display>.katex{white-space:nowrap;width:max-content;min-width:100%}
+.awg-body .katex:not(.katex-display *){max-width:100%;overflow-x:auto;display:inline-block;vertical-align:middle}
+.reading-progress{width:100%;height:5px;margin-bottom:8px;background:linear-gradient(to right,var(--hi) var(--read),var(--line) var(--read));mask:radial-gradient(circle,#000 1px,transparent 1.7px) 0 center/8px 5px;pointer-events:none;z-index:10}
+.share-quote,.citation-tip{position:fixed;z-index:99;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:15px/1.45 Georgia;padding:12px 16px;box-shadow:0 5px 24px #0003}
+.share-quote{bottom:26px;left:50%;transform:translateX(-50%)}
+.citation-tip{pointer-events:none;width:min(340px,90vw);overflow-wrap:anywhere;max-height:42vh;overflow:hidden}
+.awg-body .quoted{border-left:2px solid var(--hi);padding-left:12px}
+.awg-body mark{background:var(--hi);color:var(--bg)}
+dialog.figure-zoom{position:fixed;inset:0;margin:auto;padding:16px;background:var(--bg);color:var(--fg);width:fit-content;max-width:98vw;border:0}
+.figure-zoom img{display:block;width:auto;max-width:93vw;max-height:82dvh;object-fit:contain;cursor:zoom-out}
+.figure-zoom::backdrop{background:#000b}
+@media(max-width:600px){.awg-body{font-size:17px}.awg-body h2{font-size:1.32em}.awg-body .katex{font-size:1.06em}.awg-body .paper-equation{font-size:.93em}.awg-body .awg-sim{margin-inline:0}.awg-sim iframe{max-width:100%}.awg-body .awg-footnote button{padding:6px}}
+.awg-sim .vars{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.awg-sim .vars input{max-width:40vw;vertical-align:middle}
+.awg-sim pre{text-align:left;max-height:300px}
+@media(max-width:420px){.awg-body{max-width:100%}.awg-body .awg-graph label{flex-wrap:wrap}.awg-body .awg-toc{overflow-wrap:anywhere}.awg-body :is(pre,table){font-size:14px}.awg-body .table-scroll{-webkit-overflow-scrolling:touch}}
+
+.awg-toc+.awg-body{margin-top:0}
+.awg-toc+.awg-body>:first-child{margin-top:0}
+.awg-toc:not([open]) summary{margin-bottom:0}
+@media(max-width:1169px){.awg-toc{max-width:100%;margin-bottom:6px}.awg-toc[open]{margin-bottom:16px}.awg-toc+.awg-body>h2:first-child{margin-top:0}}
+.plot-lab{margin:8px 0 32px;width:100%;min-width:0;font:13px/1.5 Georgia;color:var(--fg)}
+.plot-stage{position:relative;background:var(--tint);border:1px solid var(--line)}
+.plot-stage canvas{display:block;width:100%;height:clamp(265px,48vh,425px);touch-action:none;cursor:crosshair}
+.plot-lab button{font:inherit;color:var(--hi);padding:7px;cursor:pointer}
+.plot-lab button:hover,.plot-lab button:focus-visible{background:var(--tint)}
+.plot-zoom{position:absolute;top:10px;right:10px;display:grid;border:1px solid var(--line);background:var(--bg)}
+.plot-zoom button,.plot-rows button{font:21px Georgia;min-width:36px;min-height:36px}
+.plot-foot,.plot-tools,.plot-vars label:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plot-foot{font:11px/1.45 monospace;color:var(--dim);margin:6px 0 12px}
+.plot-foot button{white-space:nowrap}
+.plot-rows>div{border-top:1px solid var(--line);display:grid;grid-template-columns:38px auto minmax(0,1fr) 38px;align-items:center;gap:0 10px;padding:5px 0;font:20px Georgia}
+.plot-rows button:first-child{color:var(--curve)}
+.plot-rows [aria-pressed=false]{opacity:.25}
+.plot-rows input{font:inherit;color:inherit;background:transparent;min-width:0;width:100%;border:0;padding:6px 0}
+.plot-rows small{grid-column:3/-1;font:12px monospace;color:var(--hi)}
+.plot-tools{border-top:1px solid var(--line);font-size:16px}
+.plot-vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:16px;margin:15px 0}
+.plot-vars input{min-width:0;flex:1;accent-color:var(--hi)}
+.plot-vars i{font-size:19px}.plot-vars output{width:44px;font:12px monospace;text-align:right}
+.plot-lab details summary{color:var(--dim);font:12px monospace;cursor:pointer}
+.plot-lab details p{font:16px/1.5 Georgia;margin:12px 0}
+@media(max-width:480px){.plot-stage canvas{height:310px}.plot-rows>div{font-size:17px;gap:0 5px}}
+.open-plot{float:right;margin:6px 0 8px 12px;border:1px solid var(--line);font:13px Georgia;color:var(--hi);padding:10px 12px;white-space:nowrap}
+.open-plot:hover{background:var(--tint)}
+.sectionHead:has(.open-plot) .note{clear:both}
+.entry .year.tagged{display:inline-flex;align-items:center;gap:12px;justify-content:end;white-space:nowrap}
+.year.tagged span{color:var(--hi);text-transform:none}
+.awg-body .citation-number{line-height:0;margin-left:.06em;vertical-align:.42em}
+.awg-body .citation-number button{font:inherit;line-height:1;padding:0;margin:0;color:var(--gold)}
+.awg-toc summary{display:grid;grid-template-columns:9px auto;align-items:center;gap:0 6px;list-style:none}
+.awg-toc summary::-webkit-details-marker{display:none}
+.awg-toc summary:before{content:'▸';grid-area:2/1;color:var(--hi)}
+.awg-toc[open] summary:before{content:'▾'}
+.awg-toc summary .reading-progress{grid-area:1/1/2/3;height:7px;margin-bottom:6px;background:linear-gradient(to right,var(--gold) var(--read),var(--line) var(--read));mask:radial-gradient(circle,#000 1.15px,transparent 1.9px) left center/8px 7px;filter:drop-shadow(0 0 2px var(--gold))}
+.awg-toc summary .reading-progress:not([hidden]):after{content:'';display:block;width:var(--read);height:100%;background:linear-gradient(100deg,transparent 20%,#fff5ceaa 50%,transparent 80%) 0 0/65px 100% no-repeat;animation:goldSweep 6s ease infinite}
+@keyframes goldSweep{0%,30%{background-position:-80px 0}85%,100%{background-position:230px 0}}
+@media(prefers-reduced-motion:reduce){.awg-toc summary .reading-progress:after{animation:none!important}}
+@media(max-width:480px){.open-plot{font-size:12px;padding:8px}.entry .year.tagged{font-size:10px;gap:7px}}
+.plot-lab .plot-rows>div{grid-template-columns:34px max-content minmax(0,1fr) 36px 36px;grid-template-rows:auto;gap:0 6px}
+.plot-rows>div>i{white-space:nowrap;line-height:1;display:inline-block}
+.plot-rows>div>button:nth-child(4){grid-column:5;grid-row:1}
+.plot-rows>div>button:nth-child(5){grid-area:1/4;color:var(--curve)}
+.plot-rows .swatches:not([hidden]){display:flex;flex-wrap:wrap;gap:9px;grid-column:2/-1;padding:9px 0}
+.plot-rows .swatches button{min-width:24px;min-height:24px;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--line);opacity:1}
+.plot-rows .swatches button[aria-pressed=true]{outline:1px solid var(--fg);outline-offset:3px}
+.plot-library{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.plot-library button,.plot-list button{border:1px solid var(--line);padding:8px 14px;font:14px Georgia}
+.plot-library small{font:11px monospace;color:var(--dim)}
+.plot-list:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 16px;max-height:210px;overflow:auto;overflow-wrap:anywhere}
