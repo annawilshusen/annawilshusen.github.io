@@ -108,7 +108,7 @@ const archive = [
     "composer": "Claude Debussy",
     "work": "Children's Corner, L. 113",
     "status": "CURRENT REPERTOIRE",
-    "link": "",
+    "link": "files/scores/doctor-gradus.pdf",
     "linkLabel": "OPEN SCORE"
   },
   {
