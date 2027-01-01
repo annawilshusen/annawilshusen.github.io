@@ -162,11 +162,13 @@ function objectPage([key,group,title],o,filter){
   ${links.length?'<div class="documents">'+links.map(l=>l.url?`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`:`<span class="more pending-link" aria-disabled="true">${esc(l.label)} <span>COMING SOON</span></span>`).join('')+'</div>':''}
   ${o.richHTML?'<div class="awg-body">'+window.awgRender(o.richHTML)+'</div>':''}
   ${text?'<p class="prose">'+esc(text)+'</p>':''}
- ${o.id==='W-003'?`<p class="prose" style="font-style:italic">Have a look at <a style="text-decoration:underline" href="https://joanalnu.pages.dev/" target="_blank" rel="noopener">Joan’s</a> website, too. He’s written two really cool pieces on <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/is-gravity-gaussian/" target="_blank" rel="noopener">whether gravity is indeed Gaussian</a> and <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/what-happens-to-gravity-beyond-3-dimensions/" target="_blank" rel="noopener">what happens to gravity beyond three dimensions</a>.</p>`:''}
+ ${o.id==='M-003'?'<p class="note next-stop">Next stop: Zambia, ISI 2027 :b</p>':''}
+ ${o.id==='W-003'?`<p class="prose" style="font-style:italic">Have a look at Joan’s website, too. He’s written two really cool pieces on <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/is-gravity-gaussian/" target="_blank" rel="noopener">whether gravity is indeed Gaussian</a> and <a style="text-decoration:underline" href="https://joanalnu.pages.dev/ideas/what-happens-to-gravity-beyond-3-dimensions/" target="_blank" rel="noopener">what happens to gravity beyond three dimensions</a>.</p>`:''}
  </article>`;
 }
 let previousSection=null;
 function route(){
+ if(/^#writings\/W-002(?:\?|$)/.test(location.hash))history.replaceState(null,'',location.hash.replace('#writings/W-002','#maths/M-003').replace(/([?&])filter=[^&]*/,'$1filter=Probability%20%26%20Statistics'))
  const sameHome=!!document.querySelector("#page .home");
  const [path,query]=location.hash.slice(1).split('?');
  const [key,originalId]=path.split('/');const id=({'O-FC1DBF':'O-002','P-44F87E':'P-014'})[originalId]||originalId;

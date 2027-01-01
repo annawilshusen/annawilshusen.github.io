@@ -24,35 +24,6 @@ const archive = [
     "baccalaureate": false
   },
   {
-    "id": "W-002",
-    "section": "writing",
-    "category": "papers",
-    "title": "Estadística detrás de la impaciencia",
-    "short": "What makes pedestrians cross on red? A study of 2,346 people at four crossings in La Sagrera.",
-    "description": "This is an observational study of the behaviour of 2,346 pedestrians at four crossings in La Sagrera, focusing on the factors that influence the decision to cross on a red light. Using proportions, graphs, χ² tests, and a logistic regression model, we examine the role of the street, time of day, number of lanes, bidirectionality, and group size.",
-    "year": "2026",
-    "status": "COMPLETE",
-    "topics": [
-      "STATISTICS",
-      "PROBABILITY",
-      "HUMAN BEHAVIOUR"
-    ],
-    "links": [
-      {
-        "label": "OPEN PAPER",
-        "url": "files/LaEstadisticaDetrasDeLaImpaciencia.pdf"
-      },
-      {
-        "label": "OPEN PRESENTATION",
-        "url": "files/Presentacion_EstadisticaDetrasImpaciencia.pdf"
-      },
-      {
-        "label": "OPEN VLOG",
-        "url": ""
-      }
-    ]
-  },
-  {
     "id": "W-003",
     "section": "writing",
     "category": "papers",
@@ -323,5 +294,50 @@ const archive = [
     "period": "2015",
     "short": "Joep Beving",
     "link": "files/scores/P-44F87E-cf74d523.pdf"
+  },
+  {
+    "id": "M-002",
+    "title": "2027 · Be a photon",
+    "section": "maths",
+    "category": "Logic & Discrete Mathematics",
+    "kind": "Simulation",
+    "year": "2027",
+    "short": "Can you build a board with 2,027 squares and only prime-length loops?",
+    "description": "It started as a board game. You’re a photon, square zero is home, and the aim is to visit every square on the board. There’s a catch. Every loop must have a prime number of squares. So what happens if you get impatient and draw a shortcut?\n\nThanks to Aleu Ballabriga Soteras for pointing out that a loop can have just two squares. You need two different edges between them, one to get there and one to get back.",
+    "interactive": "20270000000000000000000000000002"
+  },
+  {
+    "id": "M-003",
+    "section": "maths",
+    "category": "Probability & Statistics",
+    "title": "Estadística detrás de la impaciencia",
+    "short": "What makes pedestrians cross on red? A study of 2,346 people at four crossings in La Sagrera.",
+    "description": "This is an observational study of the behaviour of 2,346 pedestrians at four crossings in La Sagrera, focusing on the factors that influence the decision to cross on a red light. Using proportions, graphs, χ² tests, and a logistic regression model, we examine the role of the street, time of day, number of lanes, bidirectionality, and group size.",
+    "year": "2026",
+    "status": "COMPLETE",
+    "topics": [
+      "STATISTICS",
+      "PROBABILITY",
+      "HUMAN BEHAVIOUR"
+    ],
+    "links": [
+      {
+        "label": "OPEN PAPER",
+        "url": "files/LaEstadisticaDetrasDeLaImpaciencia.pdf"
+      },
+      {
+        "label": "OPEN PRESENTATION",
+        "url": "files/Presentacion_EstadisticaDetrasImpaciencia.pdf"
+      },
+      {
+        "label": "OPEN VIDEO",
+        "url": ""
+      },
+      {
+        "label": "OPEN VLOG",
+        "url": ""
+      }
+    ],
+    "kind": "Paper"
   }
 ];
