@@ -6,7 +6,7 @@ function save(key,value){try{localStorage.setItem(key,value)}catch{}}
 const sections=[
  ['writings','writing','Writings','Arrangements of words produced along the way.'],
  ['maths','maths','Maths','Simulations, patterns and mathematical experiments.'],
- ['piano','piano','Piano','Scores M thought were worth leaving here.'],
+ ['piano','piano','Piano','Scores M recommends'],
  ['noticing','noticing','The Art of Noticing','Things M noticed along the way.'],
  ['projects','project','Projects','Things that escaped the words and became physical.'],
  ['cv','cv','CV','Curriculum vitae']
