@@ -47,10 +47,6 @@ const archive = [
         "url": "files/Presentacion_EstadisticaDetrasImpaciencia.pdf"
       },
       {
-        "label": "OPEN VIDEO",
-        "url": "https://youtu.be/hZqGCGZn0EI"
-      },
-      {
         "label": "OPEN VLOG",
         "url": ""
       }
