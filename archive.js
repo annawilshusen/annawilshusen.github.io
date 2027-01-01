@@ -296,6 +296,138 @@ const archive = [
     "link": "files/scores/P-44F87E-cf74d523.pdf"
   },
   {
+    "id": "P-015",
+    "section": "piano",
+    "category": "sight-reading",
+    "title": "Spring is Coming",
+    "composer": "Norman Dück (Morunas)",
+    "period": "Released · 2024",
+    "short": "Norman Dück (Morunas)",
+    "link": "files/scores/spring-is-coming.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-016",
+    "section": "piano",
+    "category": "sight-reading",
+    "title": "Up · Main Theme",
+    "composer": "Michael Giacchino",
+    "period": "Soundtrack · 2009",
+    "short": "Michael Giacchino",
+    "link": "files/scores/up-main-theme.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-017",
+    "section": "piano",
+    "category": "sight-reading",
+    "title": "Moonlight Nocturne",
+    "composer": "Catherine Rollin",
+    "period": "Copyright · 2006",
+    "short": "Catherine Rollin",
+    "link": "files/scores/moonlight-nocturne.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-018",
+    "section": "piano",
+    "category": "sight-reading",
+    "title": "Étude · A Waltz in E Minor",
+    "composer": "Joep Beving",
+    "period": "Released · 2015",
+    "short": "Joep Beving",
+    "link": "files/scores/etude-waltz-e-minor.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-019",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Rêverie",
+    "composer": "Claude Debussy",
+    "period": "Composed · 1890",
+    "short": "Claude Debussy",
+    "link": "files/scores/reverie.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-020",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Valse en la mineur",
+    "composer": "Frédéric Chopin",
+    "period": "Composed ca. 1847–1849",
+    "short": "Frédéric Chopin",
+    "link": "files/scores/valse-en-la-mineur.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-021",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Mas Que Nada",
+    "composer": "Jorge Ben Jor",
+    "period": "Released · 1963",
+    "short": "Jorge Ben Jor",
+    "link": "files/scores/mas-que-nada.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-022",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "La fille aux cheveux de lin",
+    "composer": "Claude Debussy",
+    "period": "Published · 1910",
+    "short": "Claude Debussy",
+    "link": "files/scores/la-fille-aux-cheveux-de-lin.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-023",
+    "section": "piano",
+    "category": "repertoire",
+    "title": "Serenade of the Doll",
+    "composer": "Claude Debussy",
+    "period": "Suite published · 1908",
+    "short": "Claude Debussy",
+    "link": "files/scores/serenade-of-the-doll.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-024",
+    "section": "piano",
+    "category": "easy-pieces",
+    "title": "Solas",
+    "composer": "Jamie Duffy",
+    "period": "Released · 2022",
+    "short": "Jamie Duffy",
+    "link": "files/scores/solas.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-025",
+    "section": "piano",
+    "category": "easy-pieces",
+    "title": "Gnossienne No. 3",
+    "composer": "Erik Satie",
+    "period": "Composed · 1890",
+    "short": "Erik Satie",
+    "link": "files/scores/gnossienne-no-3.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
+    "id": "P-026",
+    "section": "piano",
+    "category": "easy-pieces",
+    "title": "Changing Times",
+    "composer": "Heather Hammond",
+    "period": "Published · 2003",
+    "short": "Heather Hammond",
+    "link": "files/scores/changing-times.pdf",
+    "linkLabel": "OPEN SCORE"
+  },
+  {
     "id": "M-002",
     "title": "2027 · Be a photon",
     "section": "maths",
