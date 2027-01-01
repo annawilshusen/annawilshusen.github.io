@@ -62,7 +62,14 @@ function home(){
 }
 const writingGroup=o=>['physics','philosophy','random'].includes(o.category)?o.category:
  ['W-001','W-003','W-004'].includes(o.id)?'physics':'random';
+const randomDescriptions=new Map()
+function description(o){
+ if(!o.randomText)return o.section==='piano'?o.composer||unknownPianoAuthor:o.short
+ if(!randomDescriptions.has(o.id))randomDescriptions.set(o.id,randomLetters())
+ return randomDescriptions.get(o.id)
+}
 function dateLabel(o){
+ if(o.randomYear)return '<span title="Unknown date · random digits">'+randomYear(o.id)+'</span>'
  const value=o.uploaded||o.year;
  if(!value)return '';
  const label=value.length===4?value:new Date(value+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -78,7 +85,7 @@ function randomYear(id){
 function writingDate(o,filter){
  if(!o.baccalaureate)return dateSlot(o)
  const label=filter==='baccalaureate'?writingGroup(o):'Baccalaureate'
- const year=String(o.year||o.uploaded||'').slice(0,4)
+ const year=o.randomYear?randomYear(o.id):String(o.year||o.uploaded||'').slice(0,4)
  return '<span class="id year tagged"><span>'+esc(label)+'</span><time>'+esc(year)+'</time></span>'
 }
 function dateSlot(o){
@@ -88,14 +95,14 @@ let unknownPianoAuthor=randomLetters();
 const openMarginalia=new Set();
 let pianoInfoOpen=false;
 function pianoRow(o){
- const detail=o.marginalia||o.arrangement,open=openMarginalia.has(o.id),label=o.arrangement?'Source':'Marginalia';
+ const detail=o.marginalia||o.arrangement,open=openMarginalia.has(o.id),label=o.marginalia?'Marginalia':'Source';
  const url=esc(link(o));
- const knownYear=String(o.period||'').match(/(?:18|19|20)\d{2}/)?.[0],year=knownYear||randomYear(o.id);
+ const knownYear=!o.randomYear&&String(o.period||'').match(/(?:18|19|20)\d{2}/)?.[0],year=knownYear||randomYear(o.id);
  return `<div class="piece"><div class="piano-entry">
- <span class="id">${esc(o.id)}</span><a class="piano-name" href="${url}"><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.composer||unknownPianoAuthor)}</span></a>
+ <span class="id">${esc(o.id)}</span><a class="piano-name" href="${url}"><span class="title">${esc(o.title)}</span><span class="desc">${esc(description(o))}</span></a>
  ${detail?`<button class="marginalia-toggle" type="button" aria-expanded="${open}" aria-controls="detail-${esc(o.id)}" aria-label="${label} for ${esc(o.title)}"><span class="marg-tip" aria-hidden="true">▸</span><span class="marg-label">${label}</span><span class="marg-mini" aria-hidden="true">⁕</span></button>`:'<span></span>'}
  <span class="id piano-year" ${knownYear?'':'title="Unknown date · random digits"'}>${year}</span><a class="arrow" href="${url}" aria-label="Open score: ${esc(o.title)}">→</a></div>
- ${detail?`<div class="piano-marginalia" id="detail-${esc(o.id)}" ${open?'':'hidden'}>${o.marginalia?`<p>${esc(o.marginalia)}</p>`:`<a href="${esc(o.arrangement)}" target="_blank" rel="noopener">Interstellar · Piano arrangement on YouTube ↗</a>`}</div>`:''}</div>`;
+ ${detail?`<div class="piano-marginalia" id="detail-${esc(o.id)}" ${open?'':'hidden'}>${o.marginalia?`<p>${esc(o.marginalia)}</p>`:''}${o.arrangement?`<a href="${esc(o.arrangement)}" target="_blank" rel="noopener">${esc(o.sourceLabel||'Interstellar · Piano arrangement on YouTube')} ↗</a>`:''}</div>`:''}</div>`;
 }
 $('page').addEventListener('click',e=>{
  const info=e.target.closest('.piano-art');
@@ -126,7 +133,7 @@ function collection([key,group,title,hint],filter){
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
  ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="${pianoInfoOpen}" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" ${pianoInfoOpen?'':'hidden'}><canvas class="piano-label-dots" aria-hidden="true"></canvas><div class="piano-label-copy"><strong>${esc(MusicFigures.descriptions[MusicFigures.selected][1])} · ${esc(MusicFigures.descriptions[MusicFigures.selected][0].toUpperCase())}</strong><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></div></aside></div>` : `<div class="sectionHead">${group==='maths'?'<a class="open-plot" href="#maths/graph">Graph visualizer ↗</a>':''}<h1>${title}</h1><p class="note">${hint}</p></div>`}
  ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
- <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(o.short)}</span></span>${group==='maths'?'<span class="id">'+esc(o.kind||'Paper')+' ·</span>':group==='writing'?writingDate(o,current[0]):dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
+ <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(description(o))}</span></span>${group==='maths'?'<span class="id">'+esc(o.kind||'Paper')+' ·</span>':group==='writing'?writingDate(o,current[0]):dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
 function curriculum(){
  $('page').innerHTML=`<article class="writing"><a class="back" href="#browse">← ARCHIVE</a>
@@ -150,7 +157,7 @@ function objectPage([key,group,title],o,filter){
  $('page').innerHTML=`<article class="writing">
   <div class="rail"><a class="back" href="#${key}${filter?'?filter='+encodeURIComponent(filter):''}">← ${title.toUpperCase()}</a><span>${esc(o.id)}</span>${dateSlot(o)}</div>
   <h1>${esc(o.title)}</h1>
-  ${o.short?'<p class="abstract">'+esc(o.short)+'</p>':''}
+  ${description(o)?'<p class="abstract">'+esc(description(o))+'</p>':''}
   ${o.id==='X-002'?'<iframe class="cloud-film" src="https://www.youtube-nocookie.com/embed/sJOWalW9jpY" title="Cloud chamber experiment" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':''}
   ${links.length?'<div class="documents">'+links.map(l=>l.url?`<a class="more" target="_blank" rel="noopener" href="${esc(l.url)}">${esc(l.label)}<span>↗</span></a>`:`<span class="more pending-link" aria-disabled="true">${esc(l.label)} <span>COMING SOON</span></span>`).join('')+'</div>':''}
   ${o.richHTML?'<div class="awg-body">'+window.awgRender(o.richHTML)+'</div>':''}
@@ -164,7 +171,7 @@ function route(){
  const [path,query]=location.hash.slice(1).split('?');
  const [key,originalId]=path.split('/');const id=({'O-FC1DBF':'O-002','P-44F87E':'P-014'})[originalId]||originalId;
  if(key!==previousSection){
-  for(const id of Object.keys(randomYears))delete randomYears[id];
+  randomDescriptions.clear();for(const id of Object.keys(randomYears))delete randomYears[id];
   if(key==='piano'){unknownPianoAuthor=randomLetters();pianoInfoOpen=false;}
   if(key==='writings'){gibberish=randomLetters();notes[0]='Physics, philosophy and '+gibberish+'.'}
   previousSection=key;

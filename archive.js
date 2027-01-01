@@ -115,6 +115,8 @@ const archive = [
     "id": "P-002",
     "section": "piano",
     "title": "Valse Étude",
+    "arrangement": "https://youtu.be/SXne-Fd8Cus?t=88",
+    "sourceLabel": "Source · YouTube · 1:28",
     "link": "files/scores/valse-etude.pdf",
     "category": "repertoire",
     "composer": "William Gillock",
