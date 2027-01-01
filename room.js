@@ -51,6 +51,7 @@ function home(){
  <div class="social mono">
  <a href="mailto:anna.wilshusen@gmail.com" aria-label="Email Anna"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
  <a href="https://www.linkedin.com/in/anna-wilshusen-gaska/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7m0-10v.2M12 17v-7m0 3c0-4 5-4 5 0v4"/></svg>LinkedIn</a>
+ <a href="#comments" data-visitor="comment">Comments</a>
  </div>
  </div>
  <a class="scroll mono" href="#browse">EXPLORE THE ARCHIVE <span aria-hidden="true">↓</span></a>
@@ -132,7 +133,7 @@ function collection([key,group,title,hint],filter){
  const shown=items.filter(current[2]);
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
  ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="${pianoInfoOpen}" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" ${pianoInfoOpen?'':'hidden'}><canvas class="piano-label-dots" aria-hidden="true"></canvas><div class="piano-label-copy"><strong>${esc(MusicFigures.descriptions[MusicFigures.selected][1])} · ${esc(MusicFigures.descriptions[MusicFigures.selected][0].toUpperCase())}</strong><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></div></aside></div>` : `<div class="sectionHead">${group==='maths'?'<a class="open-plot" href="#maths/graph">Graph visualizer ↗</a>':''}<h1>${title}</h1><p class="note">${hint}</p></div>`}
- ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}</div>` : ''}
+ ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}${group==='piano'?'<a href="#suggest" data-visitor="piece">Suggest a piece ↗</a>':''}</div>` : ''}
  <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(description(o))}</span></span>${group==='maths'?'<span class="id">'+esc(o.kind||'Paper')+' ·</span>':group==='writing'?writingDate(o,current[0]):dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
 function curriculum(){

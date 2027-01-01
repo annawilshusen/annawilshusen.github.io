@@ -31,3 +31,15 @@
 .m-hamlet{position:absolute;inset:0;text-align:right;background:var(--bg);color:var(--hi);white-space:nowrap}
 .tape{position:relative}
 #page .cv-finite{pointer-events:auto}
+.social [data-visitor]{display:inline-flex;align-items:center;gap:6px}
+.filters [data-visitor]{margin-left:auto;color:var(--hi);font:inherit;white-space:nowrap}
+dialog.visitor{position:fixed;inset:0;margin:auto;width:min(440px,92vw);height:fit-content;max-height:90dvh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:clamp(20px,5vw,36px);text-align:left}
+.visitor::backdrop{background:#180e0c99}
+.visitor h2{font:32px/1.1 Georgia;margin:0 24px 8px 0}
+.visitor p{font:italic 16px Georgia;color:var(--dim);margin:8px 0 16px}
+.visitor label{font:12px monospace;display:block;margin:14px 0}
+.visitor :is(input,textarea):not([hidden]){display:block;width:100%;margin-top:5px;border:1px solid var(--line);background:var(--tint);padding:9px;font:17px Georgia;color:var(--fg);resize:vertical}
+.visitor .dismiss{position:absolute;top:10px;right:14px;font-size:24px}
+.visitor .send{font:14px monospace;color:var(--hi);padding:10px 0}
+.visitor [role=status]:empty{display:none}
+html:not(.inbox-ready) [data-visitor]{display:none!important}

@@ -97,3 +97,48 @@ function secrets(){
 secrets()
 if(window.archiveSettings)setTimeout(()=>transmission(window.archiveSettings.notice),1100)
 })()
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-visitor]')
+ if(!trigger)return
+ e.preventDefault()
+ const piece=trigger.dataset.visitor==='piece'
+ const dialog=document.createElement('dialog')
+ dialog.className='visitor'
+ dialog.setAttribute('aria-labelledby','visitorTitle')
+ dialog.innerHTML=`<form>
+ <button type="button" class="dismiss" aria-label="Close">×</button>
+ <h2 id="visitorTitle">${piece?'Suggest a piece':'Leave a comment'}</h2>
+ <p>Only Anna can read your ${piece?'suggestion':'comment'}.</p>
+ ${piece?'<label>Piece<input name="body" required maxlength="180"></label><label>Composer (optional)<input name="composer" maxlength="120"></label><label>Link (optional)<input type="url" name="link" maxlength="600" placeholder="https://"></label>':'<label>Comment<textarea name="body" rows="5" required maxlength="2000"></textarea></label>'}
+ <label>Your name (optional)<input name="sender" maxlength="80"></label>
+ <input type="text" name="company" tabindex="-1" hidden autocomplete="off">
+ <button class="send">${piece?'Send suggestion':'Send comment'} ↗</button>
+ <p role="status"></p></form>`
+ document.body.append(dialog)
+ dialog.onclose=()=>dialog.remove()
+ const form=dialog.firstElementChild,send=form.querySelector('.send'),status=form.querySelector('[role=status]')
+ form.querySelector('.dismiss').onclick=()=>dialog.close()
+ form.onsubmit=async ev=>{
+  ev.preventDefault()
+  const data=new FormData(form),value=k=>String(data.get(k)||'').trim()
+  if(send.disabled||value('company'))return
+  if(!value('body')){status.textContent='Please fill in the required field.';return}
+  if(value('link')&&!/^https?:\/\//i.test(value('link'))){status.textContent='Use an http or https link.';return}
+  send.disabled=true;status.textContent='Sending…'
+  try{
+   const cfg=await (await fetch('graph-gallery.json',{cache:'no-store'})).json()
+   if(cfg.preview){status.textContent='Preview only. Nothing was sent.';send.disabled=false;return}
+   const r=await fetch(cfg.url+'/rest/v1/rpc/awg_leave',{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify({kind_in:piece?'piece':'comment',sender_in:value('sender'),body_in:value('body'),composer_in:value('composer'),link_in:value('link')})})
+   if(!r.ok||await r.json()!==true)throw Error()
+   status.textContent='Received. Thank you!';form.reset();send.hidden=true
+  }catch{status.textContent='Couldn’t send it. Please try again in a minute.';send.disabled=false}
+ }
+ dialog.showModal()
+})
+;(async()=>{
+ try{
+  const cfg=await (await fetch('graph-gallery.json',{cache:'no-store'})).json()
+  if(cfg.preview||await (await fetch(cfg.url+'/rest/v1/rpc/awg_inbox_ready',{headers:{apikey:cfg.key}})).json()===true)
+   document.documentElement.classList.add('inbox-ready')
+ }catch{}
+})()
