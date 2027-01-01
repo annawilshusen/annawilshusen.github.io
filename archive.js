@@ -304,7 +304,10 @@ const archive = [
     "year": "2027",
     "short": "Can you build a board with 2,027 squares and only prime-length loops?",
     "description": "It started as a board game. You’re a photon, square zero is home, and the aim is to visit every square on the board. There’s a catch. Every loop must have a prime number of squares. So what happens if you get impatient and draw a shortcut?\n\nThe mathematical problem behind this board game was suggested by Aleu.",
-    "interactive": "20270000000000000000000000000002"
+    "interactive": "20270000000000000000000000000002",
+    "toc": true,
+    "richHTML": "<p>It started as a board game. You’re a photon, square zero is home, and the aim is to visit every square on the board. There’s a catch. Every loop must have a prime number of squares. So what happens if you get impatient and draw a shortcut?<br><br>The mathematical problem behind this board game was suggested by Aleu (thanks)</p>",
+    "links": []
   },
   {
     "id": "M-003",
