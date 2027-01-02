@@ -465,6 +465,10 @@ const archive = [
         "url": "files/Presentacion_EstadisticaDetrasImpaciencia.pdf"
       },
       {
+        "label": "OPEN LOGISTIC REGRESSION (Google Colab)",
+        "url": "https://colab.research.google.com/drive/135wEtG-EO4Yhdj1cHZYqWDi0ExUB3EuU?usp=sharing"
+      },
+      {
         "label": "OPEN VIDEO",
         "url": ""
       },
@@ -473,6 +477,7 @@ const archive = [
         "url": ""
       }
     ],
-    "kind": "Paper"
+    "kind": "Paper",
+    "toc": true
   }
 ];
