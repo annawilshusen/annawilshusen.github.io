@@ -128,12 +128,16 @@ function collection([key,group,title,hint],filter){
  }else if(!['projects','noticing'].includes(key)) for(const cat of new Set(items.map(o=>o.category).filter(Boolean))){
   choices.push([cat,cat.replaceAll('-',' '),o=>o.category===cat]);
  }
- const empty=group==='maths'?'No simulations yet. M is still counting.':'Nothing recorded yet.';
+ const empty=group==='maths'?'Nothing here yet. M is still counting.':'Nothing recorded yet.';
  const current=choices.find(c=>c[0]===filter)||choices[0];
+ const filterLink=([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`;
+ const unused=group==='maths'?choices.filter(([id,,matches])=>id!=='all'&&!items.some(matches)):[];
+ const filters=choices.filter(choice=>!unused.includes(choice)).map(filterLink).join('')+
+  (unused.length?`<details class="math-more" ${unused.includes(current)?'open':''}><summary>More</summary><div>${unused.map(filterLink).join('')}</div></details>`:'');
  const shown=items.filter(current[2]);
  $('page').innerHTML=`<a class="back" href="#browse">← ARCHIVE</a>
  ${group==='piano'? `<div class="sectionHead piano-head"><div><h1>${title}</h1><p class="note">${hint}</p></div><button class="piano-art" type="button" aria-label="About the musical figure" aria-expanded="${pianoInfoOpen}" aria-controls="piano-explanation"></button><aside id="piano-explanation" class="piano-explanation" ${pianoInfoOpen?'':'hidden'}><canvas class="piano-label-dots" aria-hidden="true"></canvas><div class="piano-label-copy"><strong>${esc(MusicFigures.descriptions[MusicFigures.selected][1])} · ${esc(MusicFigures.descriptions[MusicFigures.selected][0].toUpperCase())}</strong><p>${esc(MusicFigures.descriptions[MusicFigures.selected][2])}</p></div></aside></div>` : `<div class="sectionHead">${group==='maths'?'<a class="open-plot" href="#maths/graph">Graph visualizer ↗</a>':''}<h1>${title}</h1><p class="note">${hint}</p></div>`}
- ${choices.length>1?`<div class="filters">${choices.map(([id,text])=>`<a href="#${key}${id==='all'?'':'?filter='+encodeURIComponent(id)}" ${id===current[0]?'aria-current="true"':''}>${esc(text.toUpperCase())}</a>`).join('')}${group==='piano'?'<a href="#suggest" data-visitor="piece">Suggest a piece ↗</a>':''}</div>` : ''}
+ ${choices.length>1?`<div class="filters">${filters}${group==='piano'?'<a href="#suggest" data-visitor="piece">Suggest a piece ↗</a>':''}</div>` : ''}
  <div>${shown.map(o=>group==='piano'&&scoreUrl(o)?pianoRow(o):`<a class="entry" href="${link(o)}${scoreUrl(o)||current[0]==='all'?'':'?filter='+encodeURIComponent(current[0])}"><span class="id">${o.id}</span><span><span class="title">${esc(o.title)}</span><span class="desc">${esc(description(o))}</span></span>${group==='maths'?'<span class="id">'+esc(o.kind||'Paper')+' ·</span>':group==='writing'?writingDate(o,current[0]):dateSlot(o)}${arrow}</a>`).join('')||empty}</div>`;
 }
 function curriculum(){

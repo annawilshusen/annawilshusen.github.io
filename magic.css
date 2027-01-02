@@ -46,3 +46,19 @@ dialog.visitor{position:fixed;inset:0;margin:auto;width:min(440px,92vw);height:f
 .visitor .send{font:14px monospace;color:var(--hi);padding:10px 0}
 .visitor [role=status]:empty{display:none}
 html:not(.inbox-ready) [data-visitor]{display:none!important}
+
+.math-more{display:contents}
+.math-more summary{list-style:none;cursor:pointer;padding:6px 12px;border:1px solid var(--line);color:var(--dim);text-transform:uppercase}
+.math-more summary::-webkit-details-marker{display:none}
+.math-more summary::after{content:" +";color:var(--hi)}
+.math-more[open] summary::after{content:" −"}
+.math-more summary:hover,.math-more[open] summary{color:var(--hi);border-color:var(--hi)}
+.math-more[open]>div{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+#page :is(.open-plot,[data-visitor="piece"]){--glint:#f3d288;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:var(--glint);border:1px solid color-mix(in srgb,var(--glint) 48%,transparent);background:color-mix(in srgb,var(--glint) 5%,transparent);font:15px/1.2 Georgia,serif;letter-spacing:0;padding:9px 13px}
+html.light #page :is(.open-plot,[data-visitor="piece"]){--glint:#825708}
+#page :is(.open-plot,[data-visitor="piece"])::before{content:"";width:3px;height:3px;border-radius:50%;background:currentColor;margin:0 7px;box-shadow:-7px 3px 0 -.5px, -4px -5px 0 -1px, 4px 5px 0 -1px, 7px -3px 0 -.5px,0 0 6px 1px;animation:gold-specks 3.8s ease-in-out infinite alternate}
+#page :is(.open-plot,[data-visitor="piece"]):is(:hover,:focus-visible){border-color:currentColor;background:color-mix(in srgb,var(--glint) 13%,transparent)}
+@keyframes gold-specks{from{opacity:.64}to{opacity:1;filter:drop-shadow(0 0 3px currentColor)}}
+@media(prefers-reduced-motion:reduce){#page :is(.open-plot,[data-visitor="piece"])::before{animation:none}}
+@media(max-width:580px){.math-more summary{font-size:11px;padding:11px 9px;letter-spacing:0}.math-more[open]>div{gap:6px}#page :is(.open-plot,[data-visitor="piece"]){font-size:13px;padding:10px 9px;gap:7px}}
+@media(max-width:365px){#page .open-plot{float:none;margin:0 0 12px}}

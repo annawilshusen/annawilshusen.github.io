@@ -162,7 +162,7 @@ const archive = [
     "short": "C418",
     "composer": "C418",
     "period": "Album release · 2011",
-    "link": "files/scores/SubwooferLullaby.pdf"
+    "link": "files/scores/subwoofer-lullaby-c418.pdf"
   },
   {
     "id": "P-010",
