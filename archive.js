@@ -490,5 +490,17 @@ const archive = [
     "short": "Frédéric Chopin",
     "marginalia": "",
     "period": "1838"
+  },
+  {
+    "id": "P-028",
+    "section": "piano",
+    "title": "Comptine d'un Autre été: L'Après-Midi",
+    "link": "files/awg/0196c28e28b2bdd777fbe0f60f95f712.pdf",
+    "category": "repertoire",
+    "randomText": true,
+    "composer": "Yann Tiersen",
+    "short": "Yann Tiersen",
+    "marginalia": "",
+    "period": "2001"
   }
 ];
