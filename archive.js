@@ -479,5 +479,16 @@ const archive = [
     ],
     "kind": "Paper",
     "toc": true
+  },
+  {
+    "id": "P-027",
+    "section": "piano",
+    "title": "Prélude in E minor - Op. 28, No.4",
+    "link": "files/awg/39e9f1c3f722af45d7806a464a87a3ed.pdf",
+    "category": "easy-pieces",
+    "composer": "Frédéric Chopin",
+    "short": "Frédéric Chopin",
+    "marginalia": "",
+    "period": "1838"
   }
 ];
